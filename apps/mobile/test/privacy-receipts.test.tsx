@@ -36,6 +36,10 @@ test('photo withdrawal and account deletion each require explicit customer confi
  render(<Privacy/>);fireEvent.press(await screen.findByRole('button',{name:'Withdraw photo consent'}));expect(post).not.toHaveBeenCalled();await confirm();await waitFor(()=>expect(post).toHaveBeenCalledWith('/api/me/media/photo-1/withdraw',{}));
  fireEvent.press(screen.getByRole('button',{name:'Request account deletion'}));expect(post).not.toHaveBeenCalledWith('/api/me/privacy/requests',{});await confirm();await waitFor(()=>expect(post).toHaveBeenCalledWith('/api/me/privacy/requests',{}));
 });
+test('a pending deletion confirmation cannot act on a different signed-in account',async()=>{
+ render(<Privacy/>);fireEvent.press(await screen.findByRole('button',{name:'Request account deletion'}));
+ await act(async()=>clearSession());await confirm();expect(post).not.toHaveBeenCalled();
+});
 test('Spanish receipts show refunds and clear personal data on sign out',async()=>{
  mockLanguage='es';const view=render(<Receipts/>);await screen.findByText('Corte');expect(screen.getByText(/Reembolso:.*10/)).toBeTruthy();
  mockSession={...mockSession,token:null,identityVersion:1};view.rerender(<Receipts/>);expect(screen.queryByText('Corte')).toBeNull();expect(screen.getByRole('button',{name:'Entrar o crear cuenta'})).toBeTruthy();

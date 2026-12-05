@@ -25,7 +25,7 @@ This Cloud machine initially held only published Stage 4 commit `b75311d`. The u
 | API unit tests | 15 passed | Pricing/timezone/auth/config assertions |
 | Full API/database suites | 39 passed in GitHub CI after harness fix | Real PostgreSQL, Fastify HTTP and signed synthetic JWTs; booking/payment concurrency and ownership |
 | Mobile TypeScript | Passed | Mobile sources typecheck |
-| Mobile component tests | 24 passed | Real screen components with mocked HTTP/native boundaries |
+| Mobile component tests | 24 passed, plus a new account-switch confirmation regression | Real screen components with mocked HTTP/native boundaries |
 | Mobile release configuration | 7 passed | Unsafe endpoint/placeholder/approval inputs rejected; valid fixture accepted without connecting |
 | Admin build | Passed locally and in CI | Next.js production compilation; new admin panels not manually browser-tested this session |
 | Expo compatibility/Doctor | Packages match; 18/18 Doctor checks passed | SDK/native dependency/config checks, not security or device acceptance |
@@ -45,7 +45,8 @@ The complete command ledger, including failed attempts, is `STAGE6_COMMANDS.json
 2. A restored access-suspension route incorrectly required a role field, and receipt retries needed a post-lock replay check. Corrected and exercised through authenticated database integration tests. Two incomplete synthetic SQL fixtures were also corrected; those fixture failures were not product defects.
 3. CI suites raced during shared PostgreSQL extension creation. Serialized test files while retaining explicit concurrent booking/refund/migration tests inside the suites. CI then passed all 39 integration tests.
 4. Expo export resolved dynamic configuration before loading `.env`, and `all` included unsupported web output. Explicit Expo environment loading and `platforms: [ios, android]` resolved both failures. No web prototype was substituted for the native app.
-5. Cloud-specific Expo/npm state paths were unwritable, and Java did not inherit the managed network proxy. Writable task-local state and explicit Gradle proxy configuration resolved those environment issues without disabling TLS.
+5. A pending privacy confirmation could survive an account switch. Confirmation now checks the originating session generation before submitting; a component regression verifies no request is made for the next account.
+6. Cloud-specific Expo/npm state paths were unwritable, and Java did not inherit the managed network proxy. Writable task-local state and explicit Gradle proxy configuration resolved those environment issues without disabling TLS.
 
 ## Native build evidence
 

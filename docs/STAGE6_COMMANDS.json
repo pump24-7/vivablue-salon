@@ -1044,6 +1044,24 @@
       "exit_code": 0,
       "log": "final-mobile-tests.log",
       "expected_failure": false
+    },
+    {
+      "id": "privacy-confirmation-regression",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "test",
+        "--",
+        "--runTestsByPath",
+        "test/privacy-receipts.test.tsx"
+      ],
+      "started_utc": "2026-12-05T17:27:37.604180+00:00",
+      "elapsed_seconds": 5.41,
+      "exit_code": 0,
+      "log": "privacy-confirmation-regression.log",
+      "expected_failure": false
     }
   ]
 }

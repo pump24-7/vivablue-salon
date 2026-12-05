@@ -19,8 +19,8 @@ export default function Privacy(){
  const {token}=useSession(),{lang}=useLanguage(),es=lang==='es';const {data,error,loading,refresh}=useCustomerData(load);
  const [busy,setBusy]=useState(false);
  async function run(action:()=>Promise<unknown>){setBusy(true);try{await action();await refresh()}catch(e){Alert.alert('Viva Blue',errorText(e,lang))}finally{setBusy(false)}}
- function confirm(message:string,action:()=>Promise<unknown>){Alert.alert('Viva Blue',message,[{text:es?'Cancelar':'Cancel',style:'cancel'},
-  {text:es?'Continuar':'Continue',onPress:()=>void run(action)}])}
+ function confirm(message:string,action:()=>Promise<unknown>){const generation=sessionGeneration();Alert.alert('Viva Blue',message,[{text:es?'Cancelar':'Cancel',style:'cancel'},
+  {text:es?'Continuar':'Continue',onPress:()=>{if(generation===sessionGeneration())void run(action)}}])}
  const disabled=busy||loading;
  return <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
   <TitleBar title={es?'Privacidad y avisos':'Privacy and updates'} subtitle={es?'Controla tus datos y preferencias.':'Manage your data and preferences.'}/>
