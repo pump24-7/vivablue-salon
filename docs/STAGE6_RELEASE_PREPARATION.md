@@ -25,19 +25,19 @@ This Cloud machine initially held only published Stage 4 commit `b75311d`. The u
 | API unit tests | 15 passed | Pricing/timezone/auth/config assertions |
 | Full API/database suites | 39 passed in GitHub CI after harness fix | Real PostgreSQL, Fastify HTTP and signed synthetic JWTs; booking/payment concurrency and ownership |
 | Mobile TypeScript | Passed | Mobile sources typecheck |
-| Mobile component tests | 25 cases, including the account-switch confirmation regression | Real screen components with mocked HTTP/native boundaries |
+| Mobile component tests | 25 passed in final CI, including the account-switch confirmation regression | Real screen components with mocked HTTP/native boundaries |
 | Mobile release configuration | 7 passed | Unsafe endpoint/placeholder/approval inputs rejected; valid fixture accepted without connecting |
 | Admin build | Passed locally and in CI | Next.js production compilation; new admin panels not manually browser-tested this session |
 | Expo compatibility/Doctor | Packages match; 18/18 Doctor checks passed | SDK/native dependency/config checks, not security or device acceptance |
 | Android and iOS generation | Prebuild passed | Native project/config generation, not signed binaries |
-| Native compilation (GitHub) | Android and unsigned iOS simulator succeeded | Native compiler/linker builds; no device execution or store signing |
+| Native compilation (GitHub) | Final Android and unsigned iOS simulator builds succeeded; Xcode 26.2 / simulator SDK 26.2 | Native compiler/linker builds; no device execution or store signing |
 | Native manifest inspection | Passed | Scheme, backup/TLS settings, denied unnecessary permissions and bilingual photo purpose strings |
 | Android and iOS JS/Hermes exports | Both passed; 32 bundled assets include local logo | Metro resolution and native-platform JS bundling |
 | Production preflight | Deliberately blocked, exit 1 | Local endpoints, absent project binding and six missing approvals cannot pass as production |
 | v0.3 assurance | 17/17 static guards | Retired screens/routes remain absent; brand/features/migrations retained |
 | Migration/roles/backup/workers | Six migrations; restricted role checks; eleven restored table counts; one-shot workers passed | Isolated development operations; no external delivery/object deletion or production recovery claim |
 
-The complete command ledger, including failed attempts, is `STAGE6_COMMANDS.json`. Date/time entries are UTC; this report's calendar date follows the owner's America/New_York context.
+Final application CI passed on commit `18e8bf6`: https://github.com/pump24-7/vivablue-salon/actions/runs/47548448171 . The complete command ledger, including failed attempts, is `STAGE6_COMMANDS.json`. Date/time entries are UTC; this report's calendar date follows the owner's America/New_York context.
 
 ## Confirmed defects encountered and fixed
 
@@ -52,10 +52,14 @@ The complete command ledger, including failed attempts, is `STAGE6_COMMANDS.json
 
 Local Linux prebuild and manifest checks passed for both platforms. Android Gradle compiled its build plugins and selected SDK/build-tools 36, minimum SDK 24, NDK 27.1.12297006, Kotlin 2.1.20. The local compile then failed with **“No space left on device”** during NDK extraction in the 7.9 GB Cloud filesystem. Earlier attempts recorded a proxy connection failure and an interrupted dependency-directory transition; neither is represented as a passing app build. This machine has no Xcode or connected physical devices.
 
-GitHub native build verification was started on both Ubuntu/Android and macOS/iOS simulator runners:
-https://github.com/pump24-7/vivablue-salon/actions/runs/47546831509
+Final GitHub native verification passed for **both** Ubuntu/Android and macOS/iOS simulator jobs on commit `18e8bf6`:
+https://github.com/pump24-7/vivablue-salon/actions/runs/47548442326
 
-Both initial jobs completed successfully on commit `9ebf7c2`: Android compiled 334 Gradle tasks; iOS compiled the unsigned simulator target on macOS. The initial macOS runner selected Xcode 16.4 / iOS simulator SDK 18.5; this is useful development evidence but below Apple’s current store-upload SDK requirement. The workflow now explicitly selects installed Xcode 26.2 and prints its SDK version for a fresh verification. Artifact names, sizes, hashes and expiry are in `STAGE6_NATIVE_BUILDS.json`. Android artifact is about 44 MB; the iOS simulator artifact is about 32 MB; both expire December 12, 2026. The follow-up source change only fixes environment loading/export platform selection and tightens configuration validation; subsequent checks are recorded separately. An unsigned simulator `.app` is not installable on a physical iPhone. An Android development APK still needs its matching Metro and reachable development services. Builds use synthetic localhost configuration and must not be distributed to salon customers as a standalone production app.
+The iOS log explicitly reports `Xcode 26.2`, `SDKROOT = iphonesimulator26.2` and `** BUILD SUCCEEDED **`. Android job `145762442729` and iOS job `145762443056` both uploaded their development artifacts successfully. Artifact names, sizes, hashes and expiry are in `STAGE6_NATIVE_BUILDS.json`. Android artifact is about 44 MB; the iOS simulator artifact is about 31 MB; both expire December 12, 2026. Download while signed into GitHub and follow `MOBILE_RELEASE.md`.
+
+Earlier [verification on commit `9ebf7c2`](https://github.com/pump24-7/vivablue-salon/actions/runs/47546831509) also passed both jobs, but its default macOS image used Xcode 16.4 / simulator SDK 18.5, below Apple's current upload SDK requirement. Selecting Xcode 26.2 and rerunning the final source resolved that build-verification gap. Initial artifacts remain recorded as historical evidence, not the recommended build.
+
+An unsigned simulator `.app` is not installable on a physical iPhone. An Android development APK still needs its matching Metro and reachable development services. Builds use synthetic localhost configuration and must not be distributed to salon customers as a standalone production app. No signed store archive or physical-device execution is claimed.
 
 ## Dependency/security release blockers
 
@@ -68,3 +72,5 @@ Remaining underlying packages are `decode-uri-component`, `image-size`, `tar`, `
 Physical Android/iPhone flows, VoiceOver/TalkBack, large text and device compatibility remain unverified. Native binaries do not establish customer journey completion. Approve a high-resolution store icon, real pricing/schedules, bilingual policies, support/privacy/deletion webpages, photo rights and the actual account-deletion operator process. Configure salon-owned Expo/Apple/Google accounts and signing; approved HTTPS development/staging/production endpoints; OIDC registration/recovery/verification; production email/media providers; central monitoring, backup/restore and retention.
 
 OS push/SMS are not implemented. Email has a local capture/provider adapter but no external provider delivery was tested. Payment records never charge/refund cards; online checkout, tax/tips/deposits and paid events remain separate approved scope. Privacy requests initiate review rather than claiming instant erasure. No Rewards, Club, memberships or subscription billing were reintroduced.
+
+Artifact access limitation: a Cloud CLI attempt to download the Android ZIP received HTTP 403 from the artifact storage endpoint. Artifacts were verified through GitHub job success and artifact metadata; local binary inspection or device installation is not claimed. Download through the authenticated GitHub Actions run page. Both initial and final iOS logs were retrieved separately; the final log confirms Xcode 26.2 / simulator SDK 26.2 and a successful build.

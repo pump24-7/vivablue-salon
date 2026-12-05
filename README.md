@@ -82,10 +82,10 @@ Run these in separate terminals from the repository root:
 ```bash
 npm --prefix apps/api run dev
 npm --prefix apps/admin run dev
-npm --prefix apps/mobile start
+npm --prefix apps/mobile start -- --port 8086
 ```
 
-The Expo command starts Metro for a **development client**; a QR code alone does not install that client. `expo-dev-client` is now included. For Android, install Android Studio, the SDK, JDK 17 and an emulator or USB-debuggable device, then run `npm --prefix apps/mobile run android`. For an iOS simulator, use a Mac with Xcode and CocoaPods, then run `npm --prefix apps/mobile run ios`; a physical iPhone additionally needs Apple signing/provisioning (`npm --prefix apps/mobile run ios -- --device`). Native builds can generate `android/` or `ios/` directories. Internal EAS development profiles are included; account/project binding, native builds and signing still require configuration. No remote build or deployment has been performed.
+The Expo command starts Metro for a **development client**; a QR code alone does not install that client. `expo-dev-client` is now included. For Android, install Android Studio, the SDK, JDK 17 and an emulator or USB-debuggable device, then run `npm --prefix apps/mobile run android`. For an iOS simulator, use a Mac with Xcode and CocoaPods, then run `npm --prefix apps/mobile run ios`; a physical iPhone additionally needs Apple signing/provisioning (`npm --prefix apps/mobile run ios -- --device`). Native builds can generate `android/` or `ios/` directories. EAS development, preview and production profiles are included. GitHub CI builds Android development clients and unsigned iOS simulator apps; salon-owned EAS project binding and physical-device/store signing still require configuration. No EAS submission or deployment has been performed.
 
 Without a configured identity provider, the public catalog can be exercised but authenticated booking cannot be completed through the mobile UI. Services are deliberately seeded unbookable. Managers must configure approved qualifications, shifts, durations, pricing, consultation requirements and bilingual policies before enabling booking. The automatic regression suite supplies synthetic data and a local test issuer in isolation; it does not create production staff or bypass application authentication. See [Stage 1 verification](docs/STAGE1_STABILIZATION.md) for its commands and remaining limits.
 

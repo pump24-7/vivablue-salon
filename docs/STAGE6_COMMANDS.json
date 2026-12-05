@@ -1062,6 +1062,56 @@
       "exit_code": 0,
       "log": "privacy-confirmation-regression.log",
       "expected_failure": false
+    },
+    {
+      "id": "integration-worker-race-correction",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "test:integration"
+      ],
+      "started_utc": "2026-12-05T17:29:36.276385+00:00",
+      "elapsed_seconds": 9.15,
+      "exit_code": 0,
+      "log": "integration-worker-race-correction.log",
+      "expected_failure": false
     }
-  ]
+  ],
+  "githubValidation": {
+    "run_id": 47548448171,
+    "head_sha": "18e8bf6df13b85382aac88f169bf591a6df87a53",
+    "conclusion": "success",
+    "url": "https://github.com/pump24-7/vivablue-salon/actions/runs/47548448171"
+  },
+  "githubNativeValidation": {
+    "run_id": 47548442326,
+    "url": "https://github.com/pump24-7/vivablue-salon/actions/runs/47548442326",
+    "head_sha": "18e8bf6df13b85382aac88f169bf591a6df87a53",
+    "android": "success",
+    "ios_simulator": "success",
+    "xcode": "26.2",
+    "ios_simulator_sdk": "26.2",
+    "physical_device_tested": false,
+    "jobs": [
+      {
+        "id": 145762442729,
+        "name": "android",
+        "conclusion": "success"
+      },
+      {
+        "id": 145762443056,
+        "name": "ios",
+        "conclusion": "success"
+      }
+    ],
+    "workflow": ".github/workflows/native-builds.yml",
+    "ios_log_markers": [
+      "Xcode 26.2",
+      "SDKROOT = iphonesimulator26.2",
+      "** BUILD SUCCEEDED **"
+    ]
+  }
 }
