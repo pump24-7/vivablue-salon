@@ -19,14 +19,15 @@ function localConnection(value:string|undefined,username:string){
 }
 const migration=localConnection(process.env.MIGRATION_DATABASE_URL,'vivablue_dev_owner');
 const runtime=localConnection(process.env.DATABASE_URL,'vivablue_app');
-if(migration.host!==runtime.host)throw Error('Migration and runtime connections must use the same local database server.');
+const worker=localConnection(process.env.WORKER_DATABASE_URL,'vivablue_worker');
+if(migration.host!==runtime.host||migration.host!==worker.host)throw Error('All development roles must use the same local database server.');
 const client=new pg.Client({connectionString:migration.toString()});
 await client.connect();
 try{
  const identity=await client.query('SELECT current_database() AS db,session_user AS owner');
  if(identity.rows[0].db!=='vivablue_dev'||identity.rows[0].owner!=='vivablue_dev_owner')throw Error('Unexpected development database identity.');
  const ledger=await client.query('SELECT count(*)::int AS n FROM schema_migrations');
- if(ledger.rows[0].n<4)throw Error('Run the complete migration sequence before seeding.');
+ if(ledger.rows[0].n<6)throw Error('Run the complete migration sequence before seeding.');
  await client.query('BEGIN');
  const role=await client.query("SELECT 1 FROM pg_roles WHERE rolname='vivablue_app'");
  if(!role.rowCount)await client.query('CREATE ROLE vivablue_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION');
@@ -40,9 +41,27 @@ try{
  await client.query('GRANT INSERT,UPDATE ON customer_notifications TO vivablue_app');
  await client.query('GRANT INSERT ON audit_logs TO vivablue_app');
  await client.query('GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO vivablue_app');
+ await client.query(`REVOKE DELETE ON users,services,stylists,appointments,peak_pricing_rules,service_modifiers,
+  lookbook_images,retail_products,salon_events,event_registrations,media_uploads,salon_policies FROM vivablue_app`);
+ await client.query('REVOKE UPDATE ON appointments FROM vivablue_app');
+ await client.query('GRANT UPDATE(status,updated_at) ON appointments TO vivablue_app');
+ await client.query('GRANT INSERT,UPDATE ON notification_preferences,delivery_outbox,privacy_requests TO vivablue_app');
+ await client.query('GRANT INSERT ON consent_events,salon_payments,salon_refunds TO vivablue_app');
+ await client.query('GRANT UPDATE(voided_at,void_reason) ON salon_payments TO vivablue_app');
+ if(!(await client.query("SELECT 1 FROM pg_roles WHERE rolname='vivablue_worker'")).rowCount)
+  await client.query('CREATE ROLE vivablue_worker LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION');
+ await client.query('ALTER ROLE vivablue_worker PASSWORD '+client.escapeLiteral(decodeURIComponent(worker.password)));
+ await client.query('GRANT CONNECT ON DATABASE vivablue_dev TO vivablue_worker');
+ await client.query('GRANT USAGE ON SCHEMA public TO vivablue_worker');
+ await client.query(`GRANT SELECT ON users,notification_preferences,appointments,services,stylists,salons,
+  salon_events,event_registrations,media_uploads,delivery_outbox TO vivablue_worker`);
+ await client.query('GRANT INSERT,UPDATE ON delivery_outbox TO vivablue_worker');
+ await client.query('GRANT UPDATE(status) ON media_uploads TO vivablue_worker');
+ await client.query('GRANT INSERT ON audit_logs TO vivablue_worker');
+ await client.query('GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO vivablue_worker');
  for(const user of fixtures.users){
-  await client.query(`INSERT INTO users(id,auth_subject,email,display_name,role)
-   VALUES($1::uuid,$1::text,$2,$3,$4) ON CONFLICT(id) DO NOTHING`,[user.id,user.username+'@example.invalid',user.name,user.role]);
+  await client.query(`INSERT INTO users(id,auth_subject,email,display_name,role,email_verified)
+   VALUES($1::uuid,$1::text,$2,$3,$4,true) ON CONFLICT(id) DO NOTHING`,[user.id,user.username+'@example.invalid',user.name,user.role]);
  }
  const salon=(await client.query('SELECT id FROM salons ORDER BY name LIMIT 1')).rows[0]?.id;
  if(!salon)throw Error('Migration did not create a salon.');

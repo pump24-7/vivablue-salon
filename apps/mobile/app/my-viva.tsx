@@ -29,6 +29,7 @@ export default function MyViva(){
   {([['◷',es?'Mis citas':'My appointments','/bookings'],['♡',es?'Estilos guardados':'Saved looks','/favorites'],
    ['✉',(es?'Actualizaciones':'Appointment updates')+(data?.unread?` (${data.unread})`:''),'/notifications'],
    ['♙',es?'Mi perfil':'My profile','/profile'],['✂',es?'Explorar servicios':'Explore services','/services'],
+   ['▤',es?'Mis recibos':'My receipts','/receipts'],['⚙',es?'Privacidad y avisos':'Privacy and updates','/privacy'],
    ['☆',es?'Eventos':'Events','/events'],['♧',es?'Productos del salón':'Salon products','/shop']] as const).map(([icon,title,path])=>
    <Pressable key={path} accessibilityRole="button" style={styles.card} onPress={()=>router.push(path)}>
     <View style={styles.row}><Text style={{fontSize:21,color:theme.blueDark}}>{icon} <Text style={{fontSize:16,fontWeight:'700'}}>{title}</Text></Text><Text style={{color:theme.blueDark}}>→</Text></View>

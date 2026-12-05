@@ -1,5 +1,6 @@
 import pg from 'pg';
-export const pool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:15,ssl:process.env.NODE_ENV==='production'?{rejectUnauthorized:true}:undefined});
+export const pool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:15,connectionTimeoutMillis:5000,idleTimeoutMillis:30000,statement_timeout:15000,idle_in_transaction_session_timeout:20000,ssl:process.env.NODE_ENV==='production'?{rejectUnauthorized:true}:undefined});
+pool.on('error',()=>console.error('Database idle connection failed; pool will reconnect.'));
 export async function transaction<T>(fn:(client:pg.PoolClient)=>Promise<T>):Promise<T>{
  const client=await pool.connect();try{await client.query('BEGIN');const result=await fn(client);await client.query('COMMIT');return result}
  catch(err){await client.query('ROLLBACK');throw err}finally{client.release()}

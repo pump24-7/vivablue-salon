@@ -28,6 +28,6 @@ const admin=await get('http://localhost:3000');assert.equal(admin.status,200);
 assert.ok((await admin.text()).includes('Viva Blue'));
 const protectedRoute=await get('http://localhost:3000/api/bridge/admin/overview');assert.equal(protectedRoute.status,401);
 console.log('PASS: admin page loads; unauthenticated administrative API remains protected.');
-const metro=await get('http://127.0.0.1:8081/status');
+const metro=await get('http://127.0.0.1:'+(process.env.VIVABLUE_METRO_PORT??'8086')+'/status');
 assert.equal(await metro.text(),'packager-status:running');
 console.log('PASS: Expo Metro is running for the actual mobile application. Device installation is a separate check.');

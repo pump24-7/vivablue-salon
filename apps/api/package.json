@@ -15,7 +15,9 @@
     "test": "tsx --test test/*.test.ts",
     "test:integration": "tsx --test test/integration/*.test.ts",
     "seed:dev": "node --env-file-if-exists=.env --import tsx scripts/seed-dev.ts",
-    "migrate": "node --env-file-if-exists=.env --import tsx ../../scripts/migrate.ts"
+    "migrate": "node --env-file-if-exists=.env --import tsx ../../scripts/migrate.ts",
+    "worker:notifications": "node --env-file-if-exists=.env --import tsx src/worker.ts notifications",
+    "worker:media": "node --env-file-if-exists=.env --import tsx src/worker.ts media"
   },
   "dependencies": {
     "@fastify/cors": "^11.1.0",

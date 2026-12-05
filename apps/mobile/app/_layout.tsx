@@ -12,7 +12,7 @@ function Navigation(){
   {([['index','Viva Blue Salon','Viva Blue Salon'],['services','Services','Servicios'],['service','Your visit','Tu visita'],
    ['my-viva','My Viva','Mi Viva'],['bookings','Appointments','Citas'],['lookbook','Lookbook','Inspiración'],
    ['favorites','Saved looks','Estilos guardados'],['profile','My profile','Mi perfil'],['notifications','Appointment updates','Actualizaciones'],
-   ['events','Events','Eventos'],['shop','Products','Productos'],['auth/callback','Sign in','Iniciar sesión']] as const)
+   ['events','Events','Eventos'],['shop','Products','Productos'],['privacy','Privacy and updates','Privacidad y avisos'],['receipts','My receipts','Mis recibos'],['auth/callback','Sign in','Iniciar sesión']] as const)
    .map(([name,en,spanish])=><Stack.Screen key={name} name={name} options={{title:es?spanish:en}}/>)}
  </Stack>;
 }

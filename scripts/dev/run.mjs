@@ -17,7 +17,7 @@ if(command==='mobile'){
  // development area without changing HOME or the user's global Expo account.
  const expoState=resolve(state,'expo');mkdirSync(expoState,{recursive:true,mode:0o700});
  Object.assign(env,{EXPO_NO_TELEMETRY:'1',EXPO_NO_CACHE:'1',__UNSAFE_EXPO_HOME_DIRECTORY:expoState});
- args.push('--','--localhost');
+ args.push('--','--localhost','--port',process.env.VIVABLUE_METRO_PORT??'8086');
 }
 if(command==='admin'){
  env.NEXT_TELEMETRY_DISABLED='1';

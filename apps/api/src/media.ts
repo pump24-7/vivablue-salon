@@ -28,12 +28,13 @@ export async function mediaRoutes(app:FastifyInstance,c:Config){
  app.post('/api/media/:id/confirm',async req=>{
   if(!enabled)throw fail('Image uploads disabled',503);
   const {id}=z.object({id:uuid}).parse(req.params);
-  const row=await queryOne<{object_key:string,content_type:string,byte_size:number,status:string}>(
-   `SELECT object_key,content_type,byte_size,status FROM media_uploads WHERE id=$1 AND user_id=$2`,[id,actor(req)]);
-  if(!row||row.status!=='pending_upload')throw fail('Upload not found or already submitted',409);
-  const obj=await s3.send(new HeadObjectCommand({Bucket:c.S3_BUCKET!,Key:row.object_key}));
-  if(obj.ContentType!==row.content_type||obj.ContentLength!==row.byte_size)throw fail('Uploaded image metadata differs; review required',409);
-  await pool.query(`UPDATE media_uploads SET status='pending_review' WHERE id=$1 AND user_id=$2 AND status='pending_upload'`,[id,actor(req)]);
+  await transaction(async db=>{
+   const row=await queryOne<any>('SELECT * FROM media_uploads WHERE id=$1 AND user_id=$2 FOR UPDATE',[id,actor(req)],db);
+   if(!row||row.status!=='pending_upload'||!row.consent_confirmed||row.consent_withdrawn_at||new Date(row.expires_at).getTime()<=Date.now())throw fail('Upload unavailable or expired',409);
+   const obj=await s3.send(new HeadObjectCommand({Bucket:c.S3_BUCKET!,Key:row.object_key}),{abortSignal:AbortSignal.timeout(10000)});
+   if(obj.ContentType!==row.content_type||obj.ContentLength!==row.byte_size)throw fail('Uploaded image metadata differs; review required',409);
+   await db.query("UPDATE media_uploads SET status='pending_review' WHERE id=$1",[id]);
+  });
   return {uploadId:id,status:'pending_review',message:'Private image received; moderation required before publication.'};
  });
  app.get('/api/admin/media',{preHandler:managerOnly},async()=>({enabled,uploads:(await pool.query(`SELECT id,user_id,content_type,byte_size,status,consent_confirmed,created_at,review_note,reviewed_at

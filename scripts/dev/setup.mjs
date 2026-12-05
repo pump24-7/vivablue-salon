@@ -31,6 +31,7 @@ const credentials=existsSync(secretPath)?JSON.parse(readFileSync(secretPath,'utf
  cookieSecret:secret(),keycloakAdminPassword:secret(),
  users:Object.fromEntries(fixtures.users.map(user=>[user.username,secret()]))
 };
+credentials.databaseWorkerPassword??=secret();
 writePrivate(secretPath,JSON.stringify(credentials,null,2)+'\n');
 const issuer=`https://localhost:8443/realms/${fixtures.realm}`;
 const ca=resolve(state,'tls/ca.crt');
@@ -54,6 +55,8 @@ env('apps/api/.env',{
  NODE_ENV:'development',HOST:'127.0.0.1',PORT:4000,
  DATABASE_URL:`postgres://vivablue_app:${credentials.databaseAppPassword}@127.0.0.1:55434/vivablue_dev`,
  MIGRATION_DATABASE_URL:`postgres://vivablue_dev_owner:${credentials.databaseOwnerPassword}@127.0.0.1:55434/vivablue_dev`,
+ WORKER_DATABASE_URL:`postgres://vivablue_worker:${credentials.databaseWorkerPassword}@127.0.0.1:55434/vivablue_dev`,
+ EMAIL_DELIVERY_MODE:'capture',EMAIL_CAPTURE_DIR:resolve(state,'email-capture'),
  CORS_ORIGINS:'http://localhost:3000',AUTH_ISSUER:issuer,AUTH_AUDIENCE:fixtures.audience,
  AUTH_JWKS_URL:issuer+'/protocol/openid-connect/certs',MEDIA_UPLOADS_ENABLED:'false',AWS_REGION:'us-east-1',
  VIVABLUE_DEV_SEED:'true'

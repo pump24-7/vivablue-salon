@@ -2,6 +2,7 @@ import type {FastifyInstance} from 'fastify';
 import type {PoolClient} from 'pg';
 import {z} from 'zod';
 import {pool,transaction} from './db.js';
+import {queueAppointmentEmail} from './delivery.js';
 
 // The transaction prevents a successful appointment change without its inbox/audit event.
 export async function appointmentEvent(c:PoolClient,actor:string,appointment:{id:string,customer_id:string,status:string}){
@@ -10,6 +11,7 @@ export async function appointmentEvent(c:PoolClient,actor:string,appointment:{id
  [appointment.customer_id,appointment.id,appointment.status]);
  await c.query('INSERT INTO audit_logs(actor_id,action,resource_id) VALUES($1,$2,$3)',
   [actor,'booking.'+appointment.status,appointment.id]);
+ await queueAppointmentEmail(c,appointment);
 }
 
 export async function customerRoutes(app:FastifyInstance){

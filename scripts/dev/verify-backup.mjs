@@ -1,0 +1,21 @@
+// Only a generated local development container/database; preserve the restored copy for inspection.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const container=process.env.VIVABLUE_DEV_DB_CONTAINER;
+if(!container||!/^vivablue-[a-z0-9-]+$/.test(container))throw Error('Set VIVABLUE_DEV_DB_CONTAINER to the dedicated vivablue-* local container.');
+const env={...process.env};for(const key of ['DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH'])delete env[key];
+const docker=(args,input)=>execFileSync('docker',['--host=unix:///var/run/docker.sock','exec',...(input?['-i']:[]),container,...args],{env,input,maxBuffer:64*1024*1024});
+const sql=(db,text)=>docker(['psql','-X','-v','ON_ERROR_STOP=1','-U','vivablue_dev_owner','-d',db,'-Atc',text]).toString().trim();
+assert.equal(sql('vivablue_dev','SELECT current_database()'),'vivablue_dev');
+const target='vivablue_test_restore_'+Date.now();
+const bytes=docker(['pg_dump','-U','vivablue_dev_owner','-d','vivablue_dev','-Fc','--no-owner','--no-privileges']);
+const directory=fileURLToPath(new URL('../../work/dev/backups/',import.meta.url));mkdirSync(directory,{recursive:true,mode:0o700});
+writeFileSync(directory+target+'.dump',bytes,{mode:0o600});
+docker(['createdb','-U','vivablue_dev_owner',target]);
+docker(['pg_restore','-U','vivablue_dev_owner','-d',target,'--no-owner','--no-privileges','--exit-on-error'],bytes);
+for(const table of ['schema_migrations','users','appointments','salon_payments','salon_refunds','delivery_outbox','privacy_requests','lookbook_images','audit_logs','member_subscriptions','reward_ledger'])assert.equal(sql(target,'SELECT count(*) FROM '+table),sql('vivablue_dev','SELECT count(*) FROM '+table),table);
+assert.equal(sql(target,'SELECT count(*) FROM schema_migrations'),'6');
+console.log('PASS: isolated development backup restored; 11 table counts and all 6 migration records agree.');
+console.log('Private backup and restore database retained: '+target+'. No source database was modified.');

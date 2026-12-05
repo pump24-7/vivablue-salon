@@ -16,10 +16,11 @@ export function authentication(config:Config){
   }catch{reply.code(401).send({error:'Invalid or expired session'});return}
   // A database outage is a server failure, not proof that the customer's token expired.
   const email=typeof payload.email==='string'?payload.email:null;
-  const r=await pool.query<{id:string,role:Identity['role']}>(
-    `INSERT INTO users(auth_subject,email) VALUES($1,$2)
-     ON CONFLICT(auth_subject) DO UPDATE SET email=COALESCE(EXCLUDED.email,users.email)
-     RETURNING id,role`,[payload.sub,email]);
+  const r=await pool.query<{id:string,role:Identity['role'],disabled_at:Date|null}>(
+    `INSERT INTO users(auth_subject,email,email_verified) VALUES($1,$2,$3)
+     ON CONFLICT(auth_subject) DO UPDATE SET email=COALESCE(EXCLUDED.email,users.email),email_verified=CASE WHEN EXCLUDED.email IS NULL THEN users.email_verified ELSE EXCLUDED.email_verified END
+     RETURNING id,role,disabled_at`,[payload.sub,email,email!==null&&payload.email_verified===true]);
+  if(r.rows[0].disabled_at){reply.code(403).send({message:'Account access is suspended. Contact the salon.'});return}
   req.identity={userId:r.rows[0].id,subject:payload.sub!,role:r.rows[0].role};
  }
 }

@@ -2,6 +2,7 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import {pool,queryOne,transaction,schedulingLock,type Database} from './db.js';
 import {managerOnly} from './auth.js';
+import {queueEventCancellation} from './delivery.js';
 
 const uuid=z.string().uuid(), text=z.string().trim().min(2).max(150);
 const clock=z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
@@ -22,7 +23,7 @@ async function salon(db:Database){
 }
 export async function requireManagerWrite(db:Database,req:FastifyRequest){
  await schedulingLock(db);
- const user=await queryOne('SELECT role FROM users WHERE id=$1',[actor(req)],db);
+ const user=await queryOne('SELECT role FROM users WHERE id=$1 AND disabled_at IS NULL',[actor(req)],db);
  if(!user||!['admin','manager'].includes(user.role))throw fail('Manager permissions required',403);
  return user.role as string;
 }
@@ -70,7 +71,7 @@ const product=z.object({name:text,description:z.string().max(1500).default(''),i
 const event=z.object({titleEn:text,titleEs:text,descriptionEn:z.string().max(4000).default(''),descriptionEs:z.string().max(4000).default(''),
  startsAt:z.string().datetime({offset:true}),endsAt:z.string().datetime({offset:true}),capacity:z.number().int().min(1).max(10000),priceCents:cents.nullable()}).strict()
  .refine(v=>Date.parse(v.endsAt)>Date.parse(v.startsAt),'Event end must follow start');
-const look=z.object({serviceId:uuid.nullable().default(null),imageUrl:url,captionEn:z.string().max(300).default(''),captionEs:z.string().max(300).default(''),
+const look=z.object({serviceId:uuid.nullable().default(null),sourceUploadId:uuid.nullable().default(null),imageUrl:url,captionEn:z.string().max(300).default(''),captionEs:z.string().max(300).default(''),
  sourceUrl:url.nullable().default(null)}).strict();
 
 export async function managementRoutes(app:FastifyInstance){
@@ -230,6 +231,7 @@ export async function managementRoutes(app:FastifyInstance){
  }));
  app.post('/api/admin/events/:id/cancel',manager,write('event.cancel',async(db,req)=>{
   const id=idOf(req),before=await exists(db,'salon_events',id);
+  await queueEventCancellation(db,id);
   await db.query("UPDATE event_registrations SET status='cancelled' WHERE event_id=$1 AND status='registered'",[id]);
   return {id,before,result:{event:await queryOne("UPDATE salon_events SET status='cancelled' WHERE id=$1 RETURNING *",[id],db)}};
  }));
@@ -239,20 +241,23 @@ export async function managementRoutes(app:FastifyInstance){
  for(const method of ['POST','PATCH'] as const)app.route({method,url:'/api/admin/lookbook'+(method==='PATCH'?'/:id':''),...manager,handler:write('lookbook.'+method.toLowerCase(),async(db,req)=>{
   const v=look.parse(req.body),id=method==='PATCH'?idOf(req):null,before=id?await exists(db,'lookbook_images',id):null;
   if(v.serviceId)await exists(db,'services',v.serviceId);
+  if(v.sourceUploadId)await exists(db,'media_uploads',v.sourceUploadId);
+  if(before?.source_upload_id&&v.sourceUploadId!==before.source_upload_id)throw fail('A linked customer upload cannot be detached from its consent record.');
   const args=[v.serviceId,v.imageUrl,v.captionEn,v.captionEs,v.sourceUrl];
   // Replacing image/source requires a new rights review; captions alone preserve it.
-  const reset=before&&(before.image_url!==v.imageUrl||before.source_url!==v.sourceUrl);
+  const reset=before&&(before.image_url!==v.imageUrl||before.source_url!==v.sourceUrl||before.source_upload_id!==v.sourceUploadId);
   const r=await queryOne(id?`UPDATE lookbook_images SET service_id=$1,image_url=$2,caption_en=$3,caption_es=$4,source_url=$5,
    rights_confirmed=CASE WHEN $7 THEN false ELSE rights_confirmed END,is_published=CASE WHEN $7 THEN false ELSE is_published END,
    rights_note=CASE WHEN $7 THEN '' ELSE rights_note END,reviewed_by=CASE WHEN $7 THEN NULL ELSE reviewed_by END,
-   reviewed_at=CASE WHEN $7 THEN NULL ELSE reviewed_at END WHERE id=$6 RETURNING *`:
-   'INSERT INTO lookbook_images(service_id,image_url,caption_en,caption_es,source_url,salon_id) VALUES($1,$2,$3,$4,$5,$6) RETURNING *',id?[...args,id,reset]:[...args,await salon(db)],db);
+   reviewed_at=CASE WHEN $7 THEN NULL ELSE reviewed_at END,source_upload_id=$8 WHERE id=$6 RETURNING *`:
+   'INSERT INTO lookbook_images(service_id,image_url,caption_en,caption_es,source_url,salon_id,source_upload_id) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *',id?[...args,id,reset,v.sourceUploadId]:[...args,await salon(db),v.sourceUploadId],db);
   return {id:r.id,before,result:{look:r}};
  })});
  app.post('/api/admin/lookbook/:id/review',manager,write('lookbook.review',async(db,req)=>{
   const id=idOf(req),before=await exists(db,'lookbook_images',id);
   const v=z.object({rightsConfirmed:z.boolean(),publish:z.boolean(),rightsNote:z.string().trim().max(1500).default('')}).strict().parse(req.body);
   if(v.publish&&(!v.rightsConfirmed||v.rightsNote.length<10))throw fail('Publishing requires explicit rights confirmation and a release or license reference (at least 10 characters).');
+  if(v.publish&&before.source_upload_id&&!await queryOne("SELECT id FROM media_uploads WHERE id=$1 AND status='approved' AND consent_confirmed=true AND consent_withdrawn_at IS NULL",[before.source_upload_id],db))throw fail('Current customer photo consent and approval are required.');
   const r=await queryOne('UPDATE lookbook_images SET rights_confirmed=$2,is_published=$3,rights_note=$4,reviewed_by=$5,reviewed_at=now() WHERE id=$1 RETURNING *',
    [id,v.rightsConfirmed,v.publish,v.rightsNote,actor(req)],db);
   return {id,before,result:{look:r}};
@@ -289,15 +294,15 @@ export async function managementRoutes(app:FastifyInstance){
  app.get('/api/admin/staff-accounts',manager,async req=>{
   if(req.identity!.role!=='admin')throw fail('Administrator permissions required',403);
   const {search}=z.object({search:z.string().trim().max(100).default('')}).parse(req.query);
-  return {accounts:(await pool.query(`SELECT id,display_name,role FROM users WHERE role<>'customer'
+  return {accounts:(await pool.query(`SELECT id,display_name,role,disabled_at FROM users WHERE role<>'customer'
    OR ($1<>'' AND (id::text=$1 OR display_name ILIKE '%'||$1||'%')) ORDER BY role,display_name LIMIT 100`,[search])).rows};
  });
  app.patch('/api/admin/staff-accounts/:id',manager,write('staff.role.update',async(db,req)=>{
-  const admin=await queryOne('SELECT role FROM users WHERE id=$1',[actor(req)],db);
-  if(admin.role!=='admin')throw fail('Administrator permissions required',403);
-  const id=idOf(req),before=await exists(db,'users',id),{role}=z.object({role:z.enum(['customer','stylist','manager','admin'])}).strict().parse(req.body);
+  const admin=await queryOne('SELECT role FROM users WHERE id=$1 AND disabled_at IS NULL',[actor(req)],db);
+  if(admin?.role!=='admin')throw fail('Administrator permissions required',403);
+  const id=idOf(req),before=await exists(db,'users',id),{role,disabled}=z.object({role:z.enum(['customer','stylist','manager','admin']).optional(),disabled:z.boolean().optional()}).strict().refine(v=>v.role!==undefined||v.disabled!==undefined,'Choose a role or access change').parse(req.body);
   if(id===actor(req))throw fail('Use a second administrator to change your own permissions.');
-  const account=await queryOne('UPDATE users SET role=$2 WHERE id=$1 RETURNING id,display_name,role',[id,role],db);
-  return {id,before:{id,display_name:before.display_name,role:before.role},result:{account}};
+  const account=await queryOne(`UPDATE users SET role=COALESCE($2,role),disabled_at=CASE WHEN $3::boolean IS NULL THEN disabled_at WHEN $3 THEN COALESCE(disabled_at,now()) ELSE NULL END WHERE id=$1 RETURNING id,display_name,role,disabled_at`,[id,role??null,disabled??null],db);
+  return {id,before:{id,display_name:before.display_name,role:before.role,disabled_at:before.disabled_at},result:{account}};
  }));
 }

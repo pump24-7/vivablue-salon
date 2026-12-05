@@ -12,6 +12,9 @@ import {managementRoutes,requireManagerWrite} from './management.js';
 import {mediaRoutes} from './media.js';
 import {quoteSalonService,type Modifier,type PeakRule} from './salon_pricing.js';
 import {appointmentEvent,customerRoutes} from './customer.js';
+import {financeRoutes} from './finance.js';
+import {privacyRoutes} from './privacy.js';
+import {operationalRoutes,readiness,type Counters} from './operations.js';
 
 const uuid=z.string().uuid();
 const localDate=z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -25,18 +28,21 @@ type AvailabilityResult=
  | {slots:string[],reason:string,service?:never,stylist?:never,selected?:never}
  | {slots:string[],reason:null,service:ServiceRow,stylist:AvailableStylist,selected:Modifier[]};
 export async function buildApp(config:Config){
- const app=Fastify({logger:{redact:['req.headers.authorization','req.body.password','req.body.token']},bodyLimit:128*1024,trustProxy:false});
+ const app=Fastify({logger:{serializers:{req:req=>({method:req.method,path:req.url?.split('?')[0]})},redact:['req.headers.authorization','req.body.password','req.body.token']},bodyLimit:128*1024,trustProxy:false});
+ const counters:Counters={requests:0,serverErrors:0,rateLimited:0};
+ app.addHook('onResponse',async(_req,reply)=>{counters.requests++;if(reply.statusCode>=500)counters.serverErrors++;if(reply.statusCode===429)counters.rateLimited++});
  await app.register(cors,{origin:config.CORS_ORIGINS.split(',').map(x=>x.trim())});
  await app.register(rateLimit,{max:120,timeWindow:'1 minute'});
  const auth=authentication(config);
  const actor=(req:any)=>req.identity!.userId as string;
  app.setErrorHandler((error,req,reply)=>{
-  req.log.error({err:error},'Request failed');
+  const known=pgError(error);const status=error instanceof z.ZodError?400:(known as any).statusCode??500;
+  req.log[status>=500?'error':'warn']({code:typeof (error as any).code==='string'?(error as any).code:'request_error',status},'Request failed');
   if(error instanceof z.ZodError)return reply.code(400).send({message:'Invalid input',issues:error.issues});
-  const known=pgError(error);const status=(known as any).statusCode??500;
   return reply.code(status).send({message:status>=500?'Internal error':known.message});
  });
  app.get('/health',async()=>({ok:true,app:'Viva Blue Salon'}));
+ app.get('/ready',async(_req,reply)=>{const result=await readiness();return reply.code(result.ready?200:503).send(result)});
  app.get('/api/catalog',async()=>({services:(await pool.query(
   'SELECT id,slug,name_en,name_es,description_en,description_es,duration_minutes,starting_price_cents,requires_consultation,is_bookable,buffer_minutes FROM services WHERE is_visible=true ORDER BY name_en')).rows}));
  app.get('/api/stylists',async req=>{
@@ -201,6 +207,9 @@ export async function buildApp(config:Config){
   await secureExperience(protectedRoutes);
   await managementRoutes(protectedRoutes);
   await mediaRoutes(protectedRoutes,config);
+  await financeRoutes(protectedRoutes);
+  await privacyRoutes(protectedRoutes,config);
+  await operationalRoutes(protectedRoutes,config,counters);
  });
  return app;
 }
