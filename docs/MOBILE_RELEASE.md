@@ -4,7 +4,7 @@ Both platforms have equal priority. The Expo/React Native app is in `apps/mobile
 
 ## Tools and local services
 
-Use Node 22.13+ (Node 22 CI, Node 24 local checks), npm and per-app lockfiles, Git, PostgreSQL 16 with `pgcrypto`/`btree_gist`, OpenSSL and the Keycloak version documented in `DEVELOPMENT.md`. Android needs Android Studio/SDK, JDK 17+, platform/build tools 36, NDK 27.1.12297006, CMake and an emulator or USB-debuggable device. Reserve at least 30 GB for SDK/build caches. iOS needs macOS, supported Xcode with simulator runtimes, command-line tools, CocoaPods and adequate disk space. A physical iPhone needs Developer Mode and Apple provisioning; a simulator build does not require distribution credentials.
+Use Node 22.13+ (Node 22 CI, Node 24 local checks), npm and per-app lockfiles, Git, PostgreSQL 16 with `pgcrypto`/`btree_gist`, OpenSSL and the Keycloak version documented in `DEVELOPMENT.md`. Android needs Android Studio/SDK, JDK 17+, platform/build tools 36, NDK 27.1.12297006, CMake and an emulator or USB-debuggable device. Reserve at least 30 GB for SDK/build caches. iOS needs macOS, Xcode 26 or later for store preparation (CI selects 26.2) with simulator runtimes, command-line tools, CocoaPods and adequate disk space. A physical iPhone needs Developer Mode and Apple provisioning; a simulator build does not require distribution credentials.
 
 From the repository root:
 
