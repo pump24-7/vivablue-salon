@@ -1,6 +1,7 @@
 name: Native build verification
 on:
-  pull_request:
+  push:
+    branches: ['codex/**', 'main']
     paths:
       - 'apps/mobile/**'
       - '.github/workflows/native-builds.yml'

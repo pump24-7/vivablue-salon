@@ -76,7 +76,9 @@ test('Stage 5 operations with real isolated PostgreSQL and signed JWTs',{timeout
   await sql.query('UPDATE users SET email_verified=true WHERE id=$1',[users.customer]);
   await ok('me/preferences',body,'PATCH','customer');await Promise.all([enqueueReminders(),enqueueReminders()]);
   assert.equal((await sql.query("SELECT count(*)::int AS n FROM delivery_outbox WHERE kind='appointment_reminder'")).rows[0].n,1);
-  const messages:any[]=[];const batches=await Promise.all([runDeliveryBatch({send:async m=>{messages.push(m);return {id:'test-capture',captured:true}}}),runDeliveryBatch({send:async()=>{throw Error('Should not duplicate')}})]);
+  const messages:any[]=[];const transport={send:async(m:any)=>{messages.push(m);return {id:'test-capture',captured:true}}};
+  // Either worker may win the lease; assert a single delivery, not worker order.
+  const batches=await Promise.all([runDeliveryBatch(transport),runDeliveryBatch(transport)]);
   assert.equal(batches.reduce((n,b)=>n+b.captured,0),1);assert.equal(messages.length,1);assert.match(messages[0].subject,/Recordatorio/);assert.match(messages[0].text,/America\/New_York/);
  });
  await t.test('withdrawn consent prevents queued delivery, expired uncertainty requires review',async()=>{
