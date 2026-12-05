@@ -1,4 +1,10 @@
-const localHost=host=>/^(localhost|127\.|0\.0\.0\.0|\[::1\]$|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(host)||/\.(local|invalid|example|test)$/i.test(host);
+const {isIP}=require('node:net');
+const localHost=hostname=>{
+ const host=hostname.replace(/^\[|\]$/g,'').toLowerCase();
+ if(host==='localhost'||/\.(localhost|local|invalid|example|test)$/.test(host))return true;
+ if(isIP(host)===4){const [a,b]=host.split('.').map(Number);return a===127||a===10||host==='0.0.0.0'||(a===192&&b===168)||(a===172&&b>=16&&b<=31)||(a===169&&b===254)}
+ return isIP(host)===6&&(host==='::1'||/^f[cd]/.test(host)||/^fe[89ab]/.test(host));
+};
 function configurationErrors(env,approvals={}){
  const mode=env.APP_ENV??'development',errors=[];
  if(!['development','preview','production'].includes(mode))errors.push('APP_ENV must be development, preview or production.');

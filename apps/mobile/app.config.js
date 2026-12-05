@@ -1,6 +1,9 @@
 const {configurationErrors}=require('./config/release.cjs');
 const approvals=require('./config/release-approvals.json');
 module.exports=({config})=>{
+ // Some Expo commands resolve dynamic config before their normal .env load.
+ // Use Expo's own loader so explicit EAS/shell values keep precedence.
+ require('@expo/env').load(__dirname);
  const mode=process.env.APP_ENV??'development';
  // Generation and builds fail before embedding incomplete or unsafe endpoints.
  const errors=configurationErrors(process.env,approvals);

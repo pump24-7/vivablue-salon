@@ -83,7 +83,7 @@ The first Keycloak startup can take about a minute. Wait for its HTTPS listening
 | PostgreSQL | `127.0.0.1:55434`, database `vivablue_dev` |
 | Keycloak test realm | `https://localhost:8443/realms/vivablue-dev` |
 | Keycloak administration | `https://localhost:8443/admin/` |
-| Expo Metro | `http://localhost:8081` |
+| Expo Metro | `http://localhost:8086` |
 
 For interactive browser sign-in, trust the **local development** CA at `work/dev/tls/ca.crt` using your operating system/browser's certificate controls. Its initial validity is 30 days. Do not disable TLS checks or deploy this CA/provider configuration. The automated browser test pins only this generated server certificate's public key; backend OIDC/JWKS calls verify the CA normally.
 
@@ -164,3 +164,6 @@ Apply additive migration 005 with `npm --prefix apps/api run migrate` before sta
 With the local stack running and Python Playwright/Chromium installed, run `python scripts/dev/verify-management.py`. It uses only loopback API/SSO addresses, creates uniquely named synthetic records, retains audit history and writes ignored evidence in `work/dev/verification`. Follow with the existing customer browser suite. Respect the API's normal rate window when repeatedly running suites. No rate limits or authorization checks are bypassed.
 
 `dev-manager` can operate the salon but cannot grant staff roles. Positive administrator permissions are covered by signed-JWT database integration tests. Initial administrator provisioning requires an authorized operator mapping an existing, verified organization subject to the database's `admin` role; do not infer that role from a token claim, expose a public bootstrap endpoint or change actual owner accounts for testing. Later staff access changes can be made by an administrator in **Audit & access**.
+
+
+For current Android and iPhone commands, TLS trust, development-client installation, EAS profiles and device acceptance, see [MOBILE_RELEASE.md](MOBILE_RELEASE.md). Stage 6 defaults Metro to 8086; older command reports remain historical evidence.

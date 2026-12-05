@@ -96,7 +96,7 @@ Without a configured identity provider, the public catalog can be exercised but 
 - **Real slots:** server generates UTC instants based on salon's IANA timezone, stylist shifts, service length + chosen modifiers + buffer, existing booked/pending appointments, closures and time off. PostgreSQL `btree_gist` exclusion constraint guards concurrent overlapping stylist appointments.
 - **Appointments remain requests:** manager confirms. Consultation acknowledgment plus salon-published policy acknowledgment required. Appointment quoted amount is a recorded estimate, not an automatic debit.
 - **Membership payments:** retired in v0.3. No checkout, subscription creation or invoice-to-reward code remains active.
-- **Finance:** historical finance exceptions remain reviewable. Refunds, disputes, tax filing and payout reconciliation are **NOT COMPLETE**. There are no active checkout routes in v0.3; payment features would require a new reviewed implementation.
+- **Finance:** managers can record money already handled at the salon, bounded refunds, void corrections and salon-local reconciliation. Customer receipts are private. These records never charge/refund a card; tax, tips, deposits, disputes and online checkout remain separate launch/product gates.
 - **Uploads:** disabled by default. Optional signed S3 PUTs, HEAD confirmations and manual moderation are implemented. Approved uploads do not automatically become a public lookbook image. Rights, retention and secure delivery require an operator-reviewed workflow.
 - **Retail:** inventory and sensitivity disclosures can be maintained; product browse is in-salon-only. Web purchase/stock reservation and shipping are not implemented.
 - **Events:** FREE events can be registered with transactional capacity enforcement; paid events are blocked, not silently treated as free.
@@ -116,3 +116,6 @@ These are the original delivery results, retained for provenance. The current bu
 ## To complete real production verification
 
 Read: `docs/QA_MATRIX.md`, `docs/RELEASE_GATES.md`, `docs/STRIPE_RECONCILIATION.md`, `docs/MEDIA_POLICY.md`, and `docs/SALON_CONSENT_AND_PRIVACY.md`.
+
+
+Current release preparation: [Stage 6 evidence](docs/STAGE6_RELEASE_PREPARATION.md), [Android and iPhone setup](docs/MOBILE_RELEASE.md), [operational procedures](docs/OPERATIONS.md), [device acceptance](docs/DEVICE_ACCEPTANCE.md) and [store readiness](docs/STORE_READINESS.md). Stage 5 was restored from recorded history on the new workspace and retested; see [restoration evidence](docs/STAGE5_VALIDATION.md). Production approval flags remain false.

@@ -58,6 +58,10 @@
     "locales": {
       "en": "./locales/en.json",
       "es": "./locales/es.json"
-    }
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ]
   }
 }
