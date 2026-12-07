@@ -1,6 +1,6 @@
 # Phase 7 — physical-device acceptance and integration
 
-Status on December 7, 2026 (America/New_York): **physical tests have not run**. The owner has an Android phone, an iPhone and an HP Chromebook with its Linux development environment. The owner confirmed that neither an Expo account nor a paid Apple Developer membership is set up. Device models/OS versions, Chromebook resources and USB access remain to be established. This document prepares the first requested step; it does not approve a release.
+Status on December 7, 2026 (America/New_York): **physical tests have not run**. The owner has an Android phone, an iPhone and an HP Chromebook with its Linux development environment. The owner confirmed that neither an Expo account nor a paid Apple Developer membership is set up. The Chromebook reports x86_64, 2.7 GiB RAM (about 850 MiB available), no swap and 8.1 GiB free disk; the supplied checks found no Git, Node, npm, Java, Docker or ADB on PATH. Device models/OS versions and USB access remain to be established. This document prepares the first requested step; it does not approve a release.
 
 ## Ordered work and evidence
 
@@ -22,7 +22,48 @@ Record failures and blocked cases explicitly in the initial device sessions; res
 - This Cloud host is Linux, without Xcode or an exposed USB device bus. ADB is present outside PATH but cannot start because its default `/home/agent/.android` directory is read-only; setting `ANDROID_USER_HOME` did not resolve that installed ADB behavior. No physical device was enumerated or controlled. This host limitation does not establish whether the owner's Chromebook can forward USB.
 - A December 7 Cloud CLI artifact-download attempt exited 1 and produced no APK. Use the authenticated Actions download page; no binary installation or local binary inspection is claimed from that attempt.
 
-## Chromebook setup path
+## Recommended Chromebook path: Cloud services plus USB
+
+The reported Chromebook resources are tight for the complete application stack and unsuitable for an Android SDK/NDK build. Keep API, identity, database, admin and Metro on the existing Cloud computer; use the Chromebook for a private connection and Android USB access. This uses the isolated development environment, not a newly deployed staging service.
+
+On December 7 the Cloud PostgreSQL container was restarted with its existing data. The six-migration command completed successfully. Keycloak 26.8.2 was downloaded and verified against the recorded official SHA-256. The API, admin, Keycloak and Metro wrappers were started. `node scripts/dev/check.mjs` passed: verified TLS/PKCE discovery, bilingual synthetic catalog/database, protected admin API and running Metro. This verifies the Cloud side only. Processes may stop when Cloud sleeps or is replaced; recheck before a device session.
+
+The current environment has **no configured SSH portal**. The owner must enable SSH access in the running environment and apply it to this chat; the available environment-change tool cannot add that portal. Once enabled, verify the environment ID, SSH user and host-key fingerprint before providing or running a connection command. Do not substitute a public tunnel or a Cloud web-preview URL for native API/OIDC/Metro connectivity.
+
+The following are instructions for the Chromebook, not commands already executed there. Install the small connection/USB tools in Linux:
+
+```bash
+sudo apt-get update
+sudo apt-get install --no-install-recommends adb openssh-client curl ca-certificates tar unzip
+```
+
+A native Codex CLI avoids installing Node/npm on the Chromebook. This official Linux x86_64 release and its `tcp-tunnel` command were verified in Cloud; it is not an application dependency upgrade:
+
+```bash
+mkdir -p "$HOME/.local/bin" "$HOME/.cache/vivablue-tools"
+cd "$HOME/.cache/vivablue-tools"
+curl -fL https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-unknown-linux-musl.tar.gz -o codex-0.174.0-linux-x86_64.tar.gz
+printf '%s  %s\n' 'f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1' 'codex-0.174.0-linux-x86_64.tar.gz' | sha256sum --check -
+```
+
+Continue only if the checksum reports **OK**:
+
+```bash
+tar -xzf codex-0.174.0-linux-x86_64.tar.gz codex-x86_64-unknown-linux-musl
+install -m 755 codex-x86_64-unknown-linux-musl "$HOME/.local/bin/vivablue-codex-0.174.0"
+"$HOME/.local/bin/vivablue-codex-0.174.0" --version
+"$HOME/.local/bin/vivablue-codex-0.174.0" login --device-auth
+```
+
+Complete login in the provider's interface using the same account that owns the Cloud task; do not paste authentication/device codes into chat. The versioned executable name avoids replacing an existing CLI. Authentication and portal access still need to be verified on the Chromebook.
+
+After SSH access is verified, keep one connection open with **loopback-only** forwards for 3000 (admin), 4000 (API), 8443 (identity) and 8086 (Metro). Forward the Android device ports 4000, 8443 and 8086 to that Chromebook using ADB. PostgreSQL is not forwarded. The resulting `localhost` chain intentionally ends at the matching Cloud development services.
+
+Transfer only the development CA certificate and the private phone-test credential subset through the verified SSH connection. The subset at `work/phase7/device-credentials.json` contains only synthetic customer/manager passwords; it excludes database passwords, OAuth client secrets and cookie keys. Keep it private on the Chromebook and out of screenshots. Never copy CA/server private keys. Download the Android APK from the authenticated Actions page, share the downloaded ZIP with Linux if needed, and follow the install/TLS steps below. No Chromebook connection, download, installation or device pass is claimed yet.
+
+## Alternative: full stack on a sufficiently resourced developer computer
+
+The owner already supplied the prerequisite output above. The commands below remain a reference for a different computer or a deliberately enlarged Linux environment; do not install the full stack on the reported Chromebook just to follow this alternative.
 
 1. In the Chromebook Linux terminal, collect these non-secret prerequisite checks. These commands are instructions for the owner's machine, not completed checks here:
 
@@ -115,5 +156,10 @@ Do not mark the entire privacy or isolation case passed when a subcase was block
 | Same command with `ANDROID_USER_HOME=/workspace/stage7/android-user` | Exit 1 with the same state-directory error | Does not diagnose the owner's Chromebook |
 | `gh run download 47548442326 --repo pump24-7/vivablue-salon --name android-development-client --dir work/phase7/android-artifact` | Exit 1; no files downloaded (actual destination was the absolute workspace path) | Artifact metadata was checked separately; no new binary inspection |
 | `git diff --check` and local documentation-link/approval-state checks | Passed; links resolve, all six flags false, all 20 matrix rows still Not run on both platforms | Documentation validation only |
+| `docker --host=unix:///var/run/docker.sock start vivablue-stage6-postgres` with inherited Docker target variables unset | Existing isolated PostgreSQL container started | Retains data; no reset or production connection |
+| `npm --prefix apps/api run migrate` | Exit 0 against verified loopback `vivablue_dev` on port 55434 | No destructive migration or historical-data removal |
+| `node scripts/dev/run.mjs auth`, `api`, `admin`, `mobile` | Four existing services started; auth uses the verified local Keycloak installation | Local listeners only, no external provider or deployment |
+| `node scripts/dev/check.mjs` | All four service checks passed | Does not test a phone, SSH forwarding or a native callback |
+| Official Codex 0.174.0 archive digest, `--version`, `tcp-tunnel --help` | Digest matched; native executable and tunnel command available | No account login or tunnel established in this session |
 
-Application sources, dependencies, native settings, database records and approval flags are unchanged by this handoff. The earlier Stage 6 test/build results remain dated historical evidence; no new physical-device pass is claimed.
+The [documentation-commit application pipeline](https://github.com/pump24-7/vivablue-salon/actions/runs/47864846569) also passed on December 7. Application sources, application dependencies, native settings and approval flags are unchanged by this handoff. Existing local development services/data were resumed; no real salon records were loaded. Native builds remain the dated Stage 6 evidence; no new physical-device pass is claimed.
