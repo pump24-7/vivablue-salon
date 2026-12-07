@@ -1,0 +1,1117 @@
+{
+  "date": "2026-12-05",
+  "scope": "Actual local command invocations and exits; integration connection secrets were supplied through environment and are excluded. GitHub runs are linked in the release report. Shell reads/edits are not validation tests.",
+  "commands": [
+    {
+      "id": "install-api",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "ci",
+        "--cache",
+        "/workspace/npm-cache",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "started_utc": "2026-12-05T16:48:44.726608+00:00",
+      "elapsed_seconds": 9.16,
+      "exit_code": 0,
+      "log": "install-api.log",
+      "expected_failure": false
+    },
+    {
+      "id": "install-admin",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/admin",
+        "ci",
+        "--cache",
+        "/workspace/npm-cache",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "started_utc": "2026-12-05T16:48:44.805598+00:00",
+      "elapsed_seconds": 17.51,
+      "exit_code": 0,
+      "log": "install-admin.log",
+      "expected_failure": false
+    },
+    {
+      "id": "install-mobile",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "ci",
+        "--cache",
+        "/workspace/npm-cache",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "started_utc": "2026-12-05T16:48:44.784052+00:00",
+      "elapsed_seconds": 20.75,
+      "exit_code": 0,
+      "log": "install-mobile.log",
+      "expected_failure": false
+    },
+    {
+      "id": "audit-api-current",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "audit",
+        "--json",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T16:49:48.396825+00:00",
+      "elapsed_seconds": 1.19,
+      "exit_code": 0,
+      "log": "audit-api-current.log",
+      "expected_failure": false
+    },
+    {
+      "id": "audit-admin-current",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/admin",
+        "audit",
+        "--json",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T16:49:48.387995+00:00",
+      "elapsed_seconds": 3.39,
+      "exit_code": 1,
+      "log": "audit-admin-current.log",
+      "expected_failure": false
+    },
+    {
+      "id": "audit-mobile-current",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "audit",
+        "--json",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T16:49:48.504857+00:00",
+      "elapsed_seconds": 13.98,
+      "exit_code": 1,
+      "log": "audit-mobile-current.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-compatible-security-fixes",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "audit",
+        "fix",
+        "--ignore-scripts",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T16:55:15.801605+00:00",
+      "elapsed_seconds": 31.75,
+      "exit_code": 1,
+      "log": "mobile-compatible-security-fixes.log",
+      "expected_failure": false
+    },
+    {
+      "id": "restored-api-build",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "build"
+      ],
+      "started_utc": "2026-12-05T16:56:23.212686+00:00",
+      "elapsed_seconds": 4.67,
+      "exit_code": 0,
+      "log": "restored-api-build.log",
+      "expected_failure": false
+    },
+    {
+      "id": "admin-security-fix",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/admin",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T17:00:36.609325+00:00",
+      "elapsed_seconds": 1.49,
+      "exit_code": 0,
+      "log": "admin-security-fix.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-postcss-fix",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T17:00:36.822242+00:00",
+      "elapsed_seconds": 3.56,
+      "exit_code": 0,
+      "log": "mobile-postcss-fix.log",
+      "expected_failure": false
+    },
+    {
+      "id": "migrate-development",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "migrate"
+      ],
+      "started_utc": "2026-12-05T17:03:44.945225+00:00",
+      "elapsed_seconds": 1.32,
+      "exit_code": 0,
+      "log": "migrate-development.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-splash-install",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "install",
+        "expo-splash-screen@~31.0.13",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T17:03:43.728837+00:00",
+      "elapsed_seconds": 3.13,
+      "exit_code": 0,
+      "log": "mobile-splash-install.log",
+      "expected_failure": false
+    },
+    {
+      "id": "seed-development",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "seed:dev"
+      ],
+      "started_utc": "2026-12-05T17:04:48.574978+00:00",
+      "elapsed_seconds": 0.84,
+      "exit_code": 0,
+      "log": "seed-development.log",
+      "expected_failure": false
+    },
+    {
+      "id": "native-prebuild",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "CI=1",
+        "EXPO_NO_TELEMETRY=1",
+        "NODE_USE_ENV_PROXY=1",
+        "npx",
+        "expo",
+        "prebuild",
+        "--no-install",
+        "--platform",
+        "all"
+      ],
+      "started_utc": "2026-12-05T17:05:00.617967+00:00",
+      "elapsed_seconds": 3.2,
+      "exit_code": 1,
+      "log": "native-prebuild.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-typecheck",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "run",
+        "typecheck"
+      ],
+      "started_utc": "2026-12-05T17:05:00.619274+00:00",
+      "elapsed_seconds": 8.58,
+      "exit_code": 0,
+      "log": "mobile-typecheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "api-typecheck",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "typecheck"
+      ],
+      "started_utc": "2026-12-05T17:05:00.788239+00:00",
+      "elapsed_seconds": 11.27,
+      "exit_code": 0,
+      "log": "api-typecheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "admin-build",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/admin",
+        "run",
+        "build"
+      ],
+      "started_utc": "2026-12-05T17:05:00.602330+00:00",
+      "elapsed_seconds": 27.97,
+      "exit_code": 0,
+      "log": "admin-build.log",
+      "expected_failure": false
+    },
+    {
+      "id": "native-prebuild-recheck",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "CI=1",
+        "EXPO_NO_TELEMETRY=1",
+        "NODE_USE_ENV_PROXY=1",
+        "npx",
+        "expo",
+        "prebuild",
+        "--no-install",
+        "--platform",
+        "all"
+      ],
+      "started_utc": "2026-12-05T17:06:32.023611+00:00",
+      "elapsed_seconds": 6.0,
+      "exit_code": 0,
+      "log": "native-prebuild-recheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-tests",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "test"
+      ],
+      "started_utc": "2026-12-05T17:07:23.983631+00:00",
+      "elapsed_seconds": 12.11,
+      "exit_code": 1,
+      "log": "mobile-tests.log",
+      "expected_failure": false
+    },
+    {
+      "id": "api-integration",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "test:integration"
+      ],
+      "started_utc": "2026-12-05T17:07:25.275343+00:00",
+      "elapsed_seconds": 13.38,
+      "exit_code": 1,
+      "log": "api-integration.log",
+      "expected_failure": false
+    },
+    {
+      "id": "release-config-tests",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "run",
+        "test:config"
+      ],
+      "started_utc": "2026-12-05T17:07:42.599064+00:00",
+      "elapsed_seconds": 1.22,
+      "exit_code": 0,
+      "log": "release-config-tests.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-doctor",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "npx",
+        "--yes",
+        "expo-doctor"
+      ],
+      "started_utc": "2026-12-05T17:07:42.595975+00:00",
+      "elapsed_seconds": 1.89,
+      "exit_code": 1,
+      "log": "mobile-doctor.log",
+      "expected_failure": false
+    },
+    {
+      "id": "api-unit",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "test"
+      ],
+      "started_utc": "2026-12-05T17:07:42.591411+00:00",
+      "elapsed_seconds": 2.32,
+      "exit_code": 0,
+      "log": "api-unit.log",
+      "expected_failure": false
+    },
+    {
+      "id": "android-debug-attempt",
+      "cwd": "/workspace/vivablue-salon/apps/mobile/android",
+      "command": [
+        "env",
+        "ANDROID_HOME=/workspace/tools/android-sdk",
+        "ANDROID_USER_HOME=/workspace/tools/android-home",
+        "GRADLE_USER_HOME=/workspace/tools/gradle-cache",
+        "./gradlew",
+        ":app:assembleDebug",
+        "--no-daemon",
+        "--max-workers=2",
+        "-PreactNativeArchitectures=arm64-v8a",
+        "-Dorg.gradle.parallel=false"
+      ],
+      "started_utc": "2026-12-05T17:07:54.416239+00:00",
+      "elapsed_seconds": 5.79,
+      "exit_code": 1,
+      "log": "android-debug-attempt.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-native-deduplication",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T17:08:11.733522+00:00",
+      "elapsed_seconds": 3.03,
+      "exit_code": 0,
+      "log": "mobile-native-deduplication.log",
+      "expected_failure": false
+    },
+    {
+      "id": "stage5-integration-recheck",
+      "cwd": "/workspace/vivablue-salon/apps/api",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "test/integration/stage5.test.ts"
+      ],
+      "started_utc": "2026-12-05T17:08:12.936265+00:00",
+      "elapsed_seconds": 2.29,
+      "exit_code": 1,
+      "log": "stage5-integration-recheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-doctor-recheck",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "npm_config_cache=/workspace/npm-cache",
+        "npx",
+        "--yes",
+        "expo-doctor"
+      ],
+      "started_utc": "2026-12-05T17:08:35.980603+00:00",
+      "elapsed_seconds": 8.08,
+      "exit_code": 1,
+      "log": "mobile-doctor-recheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "stage5-integration-final",
+      "cwd": "/workspace/vivablue-salon/apps/api",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "test/integration/stage5.test.ts"
+      ],
+      "started_utc": "2026-12-05T17:09:39.228519+00:00",
+      "elapsed_seconds": 2.94,
+      "exit_code": 0,
+      "log": "stage5-integration-final.log",
+      "expected_failure": false
+    },
+    {
+      "id": "android-proxy-build",
+      "cwd": "/workspace/vivablue-salon/apps/mobile/android",
+      "command": [
+        "env",
+        "ANDROID_HOME=/workspace/tools/android-sdk",
+        "ANDROID_USER_HOME=/workspace/tools/android-home",
+        "GRADLE_USER_HOME=/workspace/tools/gradle-cache",
+        "./gradlew",
+        ":app:assembleDebug",
+        "--no-daemon",
+        "--max-workers=2",
+        "-PreactNativeArchitectures=arm64-v8a",
+        "-Dorg.gradle.parallel=false"
+      ],
+      "started_utc": "2026-12-05T17:08:34.796460+00:00",
+      "elapsed_seconds": 73.84,
+      "exit_code": 1,
+      "log": "android-proxy-build.log",
+      "expected_failure": false
+    },
+    {
+      "id": "local-role-grants",
+      "cwd": "/workspace/vivablue-salon/apps/api",
+      "command": [
+        "node",
+        "--env-file=.env",
+        "--import",
+        "tsx",
+        "scripts/verify-local-operations.ts"
+      ],
+      "started_utc": "2026-12-05T17:10:42.128075+00:00",
+      "elapsed_seconds": 0.79,
+      "exit_code": 0,
+      "log": "local-role-grants.log",
+      "expected_failure": false
+    },
+    {
+      "id": "local-backup-restore",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "env",
+        "VIVABLUE_DEV_DB_CONTAINER=vivablue-stage6-postgres",
+        "node",
+        "scripts/dev/verify-backup.mjs"
+      ],
+      "started_utc": "2026-12-05T17:10:43.177561+00:00",
+      "elapsed_seconds": 5.71,
+      "exit_code": 0,
+      "log": "local-backup-restore.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-clean-dependencies",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T17:09:39.224882+00:00",
+      "elapsed_seconds": 70.56,
+      "exit_code": 0,
+      "log": "mobile-clean-dependencies.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-api-unit",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "test"
+      ],
+      "started_utc": "2026-12-05T17:11:12.934627+00:00",
+      "elapsed_seconds": 1.82,
+      "exit_code": 0,
+      "log": "final-api-unit.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-admin-audit",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/admin",
+        "audit",
+        "--json"
+      ],
+      "started_utc": "2026-12-05T17:11:38.411250+00:00",
+      "elapsed_seconds": 2.56,
+      "exit_code": 0,
+      "log": "final-admin-audit.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-mobile-audit",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "audit",
+        "--json"
+      ],
+      "started_utc": "2026-12-05T17:11:38.223778+00:00",
+      "elapsed_seconds": 8.88,
+      "exit_code": 1,
+      "log": "final-mobile-audit.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-doctor-final",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "npm_config_cache=/workspace/npm-cache",
+        "npx",
+        "--yes",
+        "expo-doctor"
+      ],
+      "started_utc": "2026-12-05T17:11:38.394544+00:00",
+      "elapsed_seconds": 14.28,
+      "exit_code": 1,
+      "log": "mobile-doctor-final.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-api-typecheck",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "typecheck"
+      ],
+      "started_utc": "2026-12-05T17:11:38.421464+00:00",
+      "elapsed_seconds": 14.7,
+      "exit_code": 0,
+      "log": "final-api-typecheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "native-prebuild-final",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "CI=1",
+        "EXPO_NO_TELEMETRY=1",
+        "NODE_USE_ENV_PROXY=1",
+        "npx",
+        "expo",
+        "prebuild",
+        "--no-install",
+        "--platform",
+        "all"
+      ],
+      "started_utc": "2026-12-05T17:11:38.280309+00:00",
+      "elapsed_seconds": 15.72,
+      "exit_code": 0,
+      "log": "native-prebuild-final.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-tests-recheck",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "test"
+      ],
+      "started_utc": "2026-12-05T17:11:38.377955+00:00",
+      "elapsed_seconds": 21.99,
+      "exit_code": 0,
+      "log": "mobile-tests-recheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "expo-compatible-packages",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "npm_config_cache=/workspace/npm-cache",
+        "__UNSAFE_EXPO_HOME_DIRECTORY=/workspace/vivablue-salon/work/dev/expo",
+        "npx",
+        "expo",
+        "install",
+        "--check"
+      ],
+      "started_utc": "2026-12-05T17:12:33.529434+00:00",
+      "elapsed_seconds": 1.2,
+      "exit_code": 0,
+      "log": "expo-compatible-packages.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-mobile-typecheck",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "run",
+        "typecheck"
+      ],
+      "started_utc": "2026-12-05T17:12:34.757645+00:00",
+      "elapsed_seconds": 6.66,
+      "exit_code": 0,
+      "log": "final-mobile-typecheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-doctor-state",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "npm_config_cache=/workspace/npm-cache",
+        "__UNSAFE_EXPO_HOME_DIRECTORY=/workspace/vivablue-salon/work/dev/expo",
+        "npx",
+        "--yes",
+        "expo-doctor"
+      ],
+      "started_utc": "2026-12-05T17:14:34.380024+00:00",
+      "elapsed_seconds": 7.8,
+      "exit_code": 0,
+      "log": "mobile-doctor-state.log",
+      "expected_failure": false
+    },
+    {
+      "id": "android-debug-recheck",
+      "cwd": "/workspace/vivablue-salon/apps/mobile/android",
+      "command": [
+        "env",
+        "ANDROID_HOME=/workspace/tools/android-sdk",
+        "ANDROID_USER_HOME=/workspace/tools/android-home",
+        "GRADLE_USER_HOME=/workspace/tools/gradle-cache",
+        "./gradlew",
+        ":app:assembleDebug",
+        "--no-daemon",
+        "--max-workers=2",
+        "-PreactNativeArchitectures=arm64-v8a",
+        "-Dorg.gradle.parallel=false"
+      ],
+      "started_utc": "2026-12-05T17:12:35.991696+00:00",
+      "elapsed_seconds": 203.75,
+      "exit_code": 1,
+      "log": "android-debug-recheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-development-preflight",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "run",
+        "preflight"
+      ],
+      "started_utc": "2026-12-05T17:16:15.219000+00:00",
+      "elapsed_seconds": 1.56,
+      "exit_code": 0,
+      "log": "mobile-development-preflight.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-export",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "__UNSAFE_EXPO_HOME_DIRECTORY=/workspace/vivablue-salon/work/dev/expo",
+        "npx",
+        "expo",
+        "export",
+        "--platform",
+        "all",
+        "--output-dir",
+        "../../work/stage6-export"
+      ],
+      "started_utc": "2026-12-05T17:16:15.310552+00:00",
+      "elapsed_seconds": 1.82,
+      "exit_code": 1,
+      "log": "mobile-export.log",
+      "expected_failure": false
+    },
+    {
+      "id": "v03-guard",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "python",
+        "scripts/audit_v03.py"
+      ],
+      "started_utc": "2026-12-05T17:16:15.201783+00:00",
+      "elapsed_seconds": 3.23,
+      "exit_code": 0,
+      "log": "v03-guard.log",
+      "expected_failure": false
+    },
+    {
+      "id": "api-final-build",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "build"
+      ],
+      "started_utc": "2026-12-05T17:16:15.223312+00:00",
+      "elapsed_seconds": 5.75,
+      "exit_code": 0,
+      "log": "api-final-build.log",
+      "expected_failure": false
+    },
+    {
+      "id": "local-email-worker",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "worker:notifications"
+      ],
+      "started_utc": "2026-12-05T17:17:23.220244+00:00",
+      "elapsed_seconds": 0.95,
+      "exit_code": 0,
+      "log": "local-email-worker.log",
+      "expected_failure": false
+    },
+    {
+      "id": "local-media-dryrun",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "worker:media"
+      ],
+      "started_utc": "2026-12-05T17:17:24.258457+00:00",
+      "elapsed_seconds": 0.75,
+      "exit_code": 0,
+      "log": "local-media-dryrun.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-export-recheck",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "__UNSAFE_EXPO_HOME_DIRECTORY=/workspace/vivablue-salon/work/dev/expo",
+        "npx",
+        "expo",
+        "export",
+        "--platform",
+        "all",
+        "--output-dir",
+        "../../work/stage6-export"
+      ],
+      "started_utc": "2026-12-05T17:17:54.526327+00:00",
+      "elapsed_seconds": 1.64,
+      "exit_code": 1,
+      "log": "mobile-export-recheck.log",
+      "expected_failure": false
+    },
+    {
+      "id": "native-config-final",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "CI=1",
+        "EXPO_NO_TELEMETRY=1",
+        "NODE_USE_ENV_PROXY=1",
+        "npx",
+        "expo",
+        "prebuild",
+        "--no-install",
+        "--platform",
+        "all"
+      ],
+      "started_utc": "2026-12-05T17:17:55.756889+00:00",
+      "elapsed_seconds": 3.65,
+      "exit_code": 0,
+      "log": "native-config-final.log",
+      "expected_failure": false
+    },
+    {
+      "id": "expo-env-direct-dependency",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "install",
+        "--save-dev",
+        "@expo/env@~2.0.12",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache"
+      ],
+      "started_utc": "2026-12-05T17:19:21.572214+00:00",
+      "elapsed_seconds": 1.65,
+      "exit_code": 0,
+      "log": "expo-env-direct-dependency.log",
+      "expected_failure": false
+    },
+    {
+      "id": "mobile-native-exports",
+      "cwd": "/workspace/vivablue-salon/apps/mobile",
+      "command": [
+        "env",
+        "NODE_ENV=production",
+        "NODE_USE_ENV_PROXY=1",
+        "EXPO_NO_TELEMETRY=1",
+        "__UNSAFE_EXPO_HOME_DIRECTORY=/workspace/vivablue-salon/work/dev/expo",
+        "npx",
+        "expo",
+        "export",
+        "--platform",
+        "all",
+        "--output-dir",
+        "../../work/stage6-export"
+      ],
+      "started_utc": "2026-12-05T17:20:40.424060+00:00",
+      "elapsed_seconds": 41.78,
+      "exit_code": 0,
+      "log": "mobile-native-exports.log",
+      "expected_failure": false
+    },
+    {
+      "id": "native-manifest-check",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "python",
+        "scripts/release/verify-native.py"
+      ],
+      "started_utc": "2026-12-05T17:21:34.284942+00:00",
+      "elapsed_seconds": 0.04,
+      "exit_code": 0,
+      "log": "native-manifest-check.log",
+      "expected_failure": false
+    },
+    {
+      "id": "production-preflight-expected-block",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "env",
+        "APP_ENV=production",
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "run",
+        "preflight"
+      ],
+      "started_utc": "2026-12-05T17:21:34.419940+00:00",
+      "elapsed_seconds": 0.41,
+      "exit_code": 1,
+      "log": "production-preflight-expected-block.log",
+      "expected_failure": true
+    },
+    {
+      "id": "final-release-config-tests",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "run",
+        "test:config"
+      ],
+      "started_utc": "2026-12-05T17:22:03.290328+00:00",
+      "elapsed_seconds": 0.61,
+      "exit_code": 0,
+      "log": "final-release-config-tests.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-api-audit",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "audit",
+        "--json"
+      ],
+      "started_utc": "2026-12-05T17:22:46.171280+00:00",
+      "elapsed_seconds": 0.65,
+      "exit_code": 0,
+      "log": "final-api-audit.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-static-validation",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "python",
+        "scripts/audit_v03.py"
+      ],
+      "started_utc": "2026-12-05T17:22:46.916460+00:00",
+      "elapsed_seconds": 0.99,
+      "exit_code": 0,
+      "log": "final-static-validation.log",
+      "expected_failure": false
+    },
+    {
+      "id": "final-mobile-tests",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "test"
+      ],
+      "started_utc": "2026-12-05T17:22:48.000593+00:00",
+      "elapsed_seconds": 4.92,
+      "exit_code": 0,
+      "log": "final-mobile-tests.log",
+      "expected_failure": false
+    },
+    {
+      "id": "privacy-confirmation-regression",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "test",
+        "--",
+        "--runTestsByPath",
+        "test/privacy-receipts.test.tsx"
+      ],
+      "started_utc": "2026-12-05T17:27:37.604180+00:00",
+      "elapsed_seconds": 5.41,
+      "exit_code": 0,
+      "log": "privacy-confirmation-regression.log",
+      "expected_failure": false
+    },
+    {
+      "id": "integration-worker-race-correction",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/api",
+        "run",
+        "test:integration"
+      ],
+      "started_utc": "2026-12-05T17:29:36.276385+00:00",
+      "elapsed_seconds": 9.15,
+      "exit_code": 0,
+      "log": "integration-worker-race-correction.log",
+      "expected_failure": false
+    }
+  ],
+  "githubValidation": {
+    "run_id": 47548448171,
+    "head_sha": "18e8bf6df13b85382aac88f169bf591a6df87a53",
+    "conclusion": "success",
+    "url": "https://github.com/pump24-7/vivablue-salon/actions/runs/47548448171"
+  },
+  "githubNativeValidation": {
+    "run_id": 47548442326,
+    "url": "https://github.com/pump24-7/vivablue-salon/actions/runs/47548442326",
+    "head_sha": "18e8bf6df13b85382aac88f169bf591a6df87a53",
+    "android": "success",
+    "ios_simulator": "success",
+    "xcode": "26.2",
+    "ios_simulator_sdk": "26.2",
+    "physical_device_tested": false,
+    "jobs": [
+      {
+        "id": 145762442729,
+        "name": "android",
+        "conclusion": "success"
+      },
+      {
+        "id": 145762443056,
+        "name": "ios",
+        "conclusion": "success"
+      }
+    ],
+    "workflow": ".github/workflows/native-builds.yml",
+    "ios_log_markers": [
+      "Xcode 26.2",
+      "SDKROOT = iphonesimulator26.2",
+      "** BUILD SUCCEEDED **"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const require=createRequire(import.meta.url);
+const {configurationErrors}=require('../../apps/mobile/config/release.cjs');
+const approvals=require('../../apps/mobile/config/release-approvals.json');
+const app=require('../../apps/mobile/app.json').expo;
+const mode=process.env.APP_ENV??'development';
+const errors=configurationErrors(process.env,approvals);
+if(app.scheme!=='vivablue'||app.ios.bundleIdentifier!=='com.vivabluesalon.app'||app.android.package!=='com.vivabluesalon.app')errors.push('Review any change to the registered app identifiers or authentication scheme.');
+const logo=readFileSync(new URL('../../apps/mobile/assets/viva-blue-logo.png',import.meta.url));
+if(createHash('sha256').update(logo).digest('hex')!=='4914138c0ea852a52b6aa9ee50a936765bd529dc7b0a7a851c1c073dfcd49201')errors.push('Logo differs from the verified official artwork; update provenance after owner approval.');
+console.log(`Viva Blue Salon ${mode} preflight: ${errors.length?'BLOCKED':'PASS'}`);
+for(const error of errors)console.error('- '+error);
+console.log('Configuration checks only; device testing, signing, store approval and provider setup are separate. No credentials are printed.');
+process.exitCode=errors.length?1:0;

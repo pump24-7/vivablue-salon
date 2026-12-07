@@ -1,0 +1,11 @@
+{
+  "name": "@vivablue/image-size-compat",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Synchronous Metro file-path adapter for the audited upstream image-size parser",
+  "main": "index.cjs",
+  "license": "MIT",
+  "dependencies": {
+    "image-size-upstream": "npm:image-size@2.3.0"
+  }
+}
