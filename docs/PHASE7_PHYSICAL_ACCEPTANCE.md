@@ -6,8 +6,8 @@ Status on December 7, 2026 (America/New_York): **physical tests have not run**. 
 
 | Order | Work | Current evidence / next requirement |
 |---|---|---|
-| 1 | Physical Android and iPhone acceptance | Phones available with the owner; Cloud SSH blocked by administrator, local resources limited and iPhone signing accounts absent. Obtain administrator-approved access or a sufficiently resourced local computer, then complete both sessions. |
-| 2 | Dependency triage and remediation | Queued after the initial device sessions. December 5 findings remain historical evidence, not a fresh scan. Preserve Expo compatibility, rerun complete application/native pipelines and repeat device regressions after changes. |
+| 1 | Physical Android and iPhone acceptance | **Deferred at the owner's request.** Phones are available; Cloud SSH is blocked by the administrator, local resources are limited and iPhone signing accounts are absent. Resume with approved access or a suitable local computer, then complete both sessions. |
+| 2 | Dependency triage and remediation | Continued after the owner deferred device access. See [current remediation and verification](PHASE7_DEPENDENCY_REMEDIATION.md); repeat device regressions on the resulting build when access is available. |
 | 3 | Salon-controlled staging | Queued. Establish provider/account ownership, approved HTTPS endpoints, isolated database/roles, media and email configuration using secure provider settings. No staging resources have been provisioned in Phase 7. |
 | 4 | Owner acceptance with real salon configuration | Queued. Owner-approved services, qualifications, schedules, prices, bilingual policies and image rights are required; development fixtures are not approvals. |
 | 5 | Store-release verification | Queued. Signed release candidates, physical accessibility/recovery evidence, provider/backup checks, privacy declarations and all six approval gates remain required. |
@@ -30,7 +30,7 @@ On December 7 the Cloud PostgreSQL container was restarted with its existing dat
 
 The current environment has **no configured SSH portal**, and the owner reports the setting is disabled by the administrator. An authorized workspace administrator must permit SSH before this path can proceed; neither an ordinary settings change nor the available environment-change tool can resolve that reported policy restriction. Do not work around it with another tunnel or by exposing the development services. Once authorized and enabled, verify the environment ID, SSH user and host-key fingerprint before providing or running a connection command. A Cloud web-preview URL is not a substitute for native API/OIDC/Metro connectivity.
 
-Until that is resolved, the alternatives are a sufficiently resourced local computer, or an explicit revision of the requested order to prepare approved hosted development/staging services first. No such order revision or hosting deployment has been authorized by the current device-availability answers. Do not treat an installed APK launcher as a functional physical-device acceptance pass.
+The owner asked to return to this connection problem later, so physical testing is deferred and dependency remediation continues. This does not authorize bypassing administrator policy or inventing provider credentials. A suitable local computer or administrator-approved access remains necessary; hosted staging still requires salon-controlled providers and configuration. Do not treat an installed APK launcher as a functional physical-device acceptance pass.
 
 The following are instructions for the Chromebook, not commands already executed there. Install the small connection/USB tools in Linux:
 

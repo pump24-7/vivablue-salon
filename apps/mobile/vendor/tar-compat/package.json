@@ -1,0 +1,11 @@
+{
+  "name": "@vivablue/tar-compat",
+  "version": "8.1.4",
+  "private": true,
+  "description": "Node stream entry adapter for Expo CLI using the audited upstream tar extractor",
+  "main": "index.cjs",
+  "license": "MIT",
+  "dependencies": {
+    "tar-upstream": "npm:tar@8.1.4"
+  }
+}

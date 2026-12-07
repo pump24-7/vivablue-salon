@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-07",
+  "before": {
+    "api": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "admin": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "mobile": {
+      "info": 0,
+      "low": 0,
+      "moderate": 68,
+      "high": 14,
+      "critical": 0,
+      "total": 82
+    }
+  },
+  "after": {
+    "api": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "admin": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "mobile": {
+      "info": 0,
+      "low": 0,
+      "moderate": 55,
+      "high": 0,
+      "critical": 0,
+      "total": 55
+    }
+  },
+  "remainingUnderlyingAdvisories": [
+    {
+      "source": 1251594,
+      "name": "glob",
+      "dependency": "glob",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+      "severity": "moderate",
+      "cwe": [
+        "CWE-20",
+        "CWE-693"
+      ],
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "range": "<=14.0.5"
+    }
+  ],
+  "remainingPackagePaths": [
+    "node_modules/@jest/reporters/node_modules/glob",
+    "node_modules/@react-native/codegen/node_modules/glob",
+    "node_modules/jest-config/node_modules/glob",
+    "node_modules/jest-runtime/node_modules/glob",
+    "node_modules/react-native/node_modules/glob",
+    "node_modules/rimraf/node_modules/glob",
+    "node_modules/test-exclude/node_modules/glob"
+  ],
+  "riskAccepted": false,
+  "physicalDeviceAcceptance": "deferred by owner; not run",
+  "sourceMapInspection": [
+    {
+      "platform": "android",
+      "source_count": 1006,
+      "module_source_counts": {
+        "glob": 0,
+        "minimatch": 0,
+        "tar": 0,
+        "tar-upstream": 0,
+        "image-size": 0,
+        "image-size-upstream": 0,
+        "decode-uri-component-upstream": 1
+      }
+    },
+    {
+      "platform": "ios",
+      "source_count": 1010,
+      "module_source_counts": {
+        "glob": 0,
+        "minimatch": 0,
+        "tar": 0,
+        "tar-upstream": 0,
+        "image-size": 0,
+        "image-size-upstream": 0,
+        "decode-uri-component-upstream": 1
+      }
+    }
+  ]
+}

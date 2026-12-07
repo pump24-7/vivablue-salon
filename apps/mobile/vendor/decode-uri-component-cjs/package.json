@@ -1,0 +1,11 @@
+{
+  "name": "@vivablue/decode-uri-component-cjs",
+  "version": "0.5.1",
+  "private": true,
+  "description": "CommonJS entry adapter for the audited upstream URI decoder used by Expo Router's query-string dependency",
+  "main": "index.cjs",
+  "license": "MIT",
+  "dependencies": {
+    "decode-uri-component-upstream": "npm:decode-uri-component@0.5.1"
+  }
+}

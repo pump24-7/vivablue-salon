@@ -14,9 +14,13 @@
     "typecheck": "tsc --noEmit",
     "test": "jest --runInBand",
     "preflight": "node --env-file-if-exists=.env ../../scripts/release/preflight.mjs",
-    "test:config": "node --test test/release-config.test.cjs"
+    "test:config": "node --test test/release-config.test.cjs",
+    "test:dependencies": "node --test test/dependency-compat.test.cjs"
   },
   "dependencies": {
+    "decode-uri-component": "file:vendor/decode-uri-component-cjs",
+    "image-size": "file:vendor/image-size-compat",
+    "tar": "file:vendor/tar-compat",
     "expo": "~54.0.0",
     "expo-auth-session": "~7.0.0",
     "expo-constants": "~18.0.14",
@@ -49,6 +53,11 @@
   "overrides": {
     "postcss": "8.5.34",
     "react-native": "$react-native",
-    "react": "$react"
+    "react": "$react",
+    "tar": "$tar",
+    "image-size": "$image-size",
+    "glob@^13.0.0": "14.0.8",
+    "minimatch@>=7": "11.0.10",
+    "decode-uri-component": "$decode-uri-component"
   }
 }
