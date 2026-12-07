@@ -579,5 +579,25 @@
         "decode-uri-component-upstream": 1
       }
     }
-  ]
+  ],
+  "ciEvidence": [
+    {
+      "file": "PHASE7_CI_RESULTS.json",
+      "runId": 47873991065,
+      "result": "success",
+      "scope": "API/database/admin/mobile validation, including existing admin security suite"
+    },
+    {
+      "file": "PHASE7_NATIVE_BUILDS.json",
+      "runId": 47872095711,
+      "result": "success",
+      "scope": "Android Gradle and unsigned iOS simulator Xcode compilation"
+    }
+  ],
+  "finalDocumentationChecks": {
+    "jsonParsed": true,
+    "phase7RelativeLinksResolve": true,
+    "allSixProductionApprovalsFalse": true,
+    "nativeInputsUnchangedSince": "c8701c09529bb5e6a02048f387002a4f8aa383d0"
+  }
 }

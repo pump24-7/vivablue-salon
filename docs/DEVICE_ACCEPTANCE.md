@@ -1,6 +1,6 @@
 # Device acceptance record — pending
 
-December 7, 2026: the owner confirmed an Android phone, an iPhone and an HP Chromebook with Linux. Installation, signing and connectivity setup are pending; no physical-device row has passed. Follow the source-specific [Phase 7 session and Chromebook handoff](PHASE7_PHYSICAL_ACCEPTANCE.md).
+December 7, 2026: the owner confirmed an Android phone, an iPhone and an HP Chromebook with Linux, then deferred the connection issue after reporting administrator-disabled Cloud SSH. Installation, signing and connectivity setup remain pending; no physical-device row has passed. Dependency remediation and Android/iOS compilation have since passed their automated checks; repeat the device scenarios against those updated dependencies when access is available. Follow the source-specific [Phase 7 session and Chromebook handoff](PHASE7_PHYSICAL_ACCEPTANCE.md).
 
 Native compilation and component tests do not mark any of these rows as passed. Enter an actual tester, timestamp, commit/build, device/model, OS, language, expected result, observed result and evidence link for each run. Use synthetic accounts; exclude customer information and credentials from screenshots/logs.
 

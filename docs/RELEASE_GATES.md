@@ -2,6 +2,8 @@
 
 **STOP-SHIP unless all critical gates pass.** This is a source package for further development, not a certified release.
 
+**Current status — December 7, 2026:** [Phase 7 dependency remediation](PHASE7_DEPENDENCY_REMEDIATION.md) passed the full application pipeline and both Android/iOS native compilers. API/admin audits report zero findings; mobile has 55 moderate package findings from one legacy glob advisory, with no high/critical findings. The remaining advisory is not accepted for release. Physical testing is deferred by the owner; hosted staging, real-data owner acceptance, signed builds and all six production approval flags remain pending. [Staging requirements](PHASE7_STAGING_HANDOFF.md) are prepared, not provisioned. Earlier dated observations below are historical and do not override this status or supply production approval.
+
 ## Critical gates
 
 - [ ] Salon owner authorizes name, branding, web photos, imagery, product features and app identifiers.

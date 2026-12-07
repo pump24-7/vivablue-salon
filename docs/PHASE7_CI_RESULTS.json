@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-07",
+  "scope": "Post-remediation application CI using synthetic isolated PostgreSQL; no phone or external-provider execution.",
+  "sourceCommit": "6392c6f9dfa05f790bebee07ef7c72a6296e434c",
+  "applicationCommit": "c8701c09529bb5e6a02048f387002a4f8aa383d0",
+  "runId": 47873991065,
+  "url": "https://github.com/pump24-7/vivablue-salon/actions/runs/47873991065",
+  "jobs": [
+    {
+      "id": 146820677379,
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47873991065,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run npm ci --prefix apps/api",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run npm ci --prefix apps/admin",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run npm --prefix apps/api audit --audit-level=high && npm --prefix apps/admin audit --audit-level=high && npm --prefix apps/mobile audit --audit-level=high",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run npm --prefix apps/api run typecheck && npm --prefix apps/api run build && npm --prefix apps/api test && npm --prefix apps/api run test:integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run npm --prefix apps/admin test && npm --prefix apps/admin run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run npm --prefix apps/mobile run typecheck && npm --prefix apps/mobile test && npm --prefix apps/mobile run test:config && npm --prefix apps/mobile run test:dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python scripts/audit_v03.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run node scripts/dev/setup.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run npm --prefix apps/mobile run preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run npx expo export --platform all --output-dir ../../work/ci-mobile-export",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ]
+    }
+  ],
+  "verifiedTestCounts": {
+    "apiUnit": 15,
+    "apiDatabaseIntegration": 39,
+    "adminSecurity": 3,
+    "mobileJest": 28,
+    "mobileReleaseConfiguration": 7,
+    "mobileDependencyConsumers": 10
+  },
+  "logSummaryMarkers": [
+    "2026-12-07T17:03:43.5679677Z found 0 vulnerabilities",
+    "2026-12-07T17:03:48.9771355Z found 0 vulnerabilities",
+    "2026-12-07T17:03:58.4346978Z 55 moderate severity vulnerabilities",
+    "2026-12-07T17:03:58.8132400Z found 0 vulnerabilities",
+    "2026-12-07T17:03:59.1080530Z found 0 vulnerabilities",
+    "2026-12-07T17:04:00.6730974Z 55 moderate severity vulnerabilities",
+    "2026-12-07T17:04:07.4110677Z # tests 15",
+    "2026-12-07T17:04:07.4111857Z # pass 15",
+    "2026-12-07T17:04:07.4112311Z # fail 0",
+    "2026-12-07T17:04:14.0548304Z # tests 39",
+    "2026-12-07T17:04:14.0548725Z # pass 39",
+    "2026-12-07T17:04:14.0548919Z # fail 0",
+    "2026-12-07T17:04:14.3714158Z # tests 3",
+    "2026-12-07T17:04:14.3731055Z # pass 3",
+    "2026-12-07T17:04:14.3731346Z # fail 0",
+    "2026-12-07T17:04:22.0837962Z  ✓ Compiled successfully in 4.9s",
+    "2026-12-07T17:04:44.9285683Z Test Suites: 7 passed, 7 total",
+    "2026-12-07T17:04:44.9286274Z Tests:       28 passed, 28 total",
+    "2026-12-07T17:04:45.1955931Z # tests 7",
+    "2026-12-07T17:04:45.1956887Z # pass 7",
+    "2026-12-07T17:04:45.1957199Z # fail 0",
+    "2026-12-07T17:04:45.7137784Z # tests 10",
+    "2026-12-07T17:04:45.7139107Z # pass 10",
+    "2026-12-07T17:04:45.7139704Z # fail 0"
+  ],
+  "physicalDeviceTested": false,
+  "hostedStagingProvisioned": false,
+  "storeSigned": false,
+  "approvalFlagsChanged": false
+}

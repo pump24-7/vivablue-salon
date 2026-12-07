@@ -6,11 +6,13 @@
 
 **State: v0.3 source deliverable / NOT production-certified.** The application is a non-destructive fork of a previous Nestease-to-salon **v0.1 source conversion**, supplied in `Viva_Blue_Salon_Converted_Source_v0.1.zip`. It is not connected to actual salon credentials, salon staff records, booking calendars, payment accounts or live customer data. Do not deploy to clients or accept live payment without completing the gates below.
 
-**Stage 4 development update:** Editable staff schedules/time off, explicit qualifications, service/modifier/product/event management, image-rights review, appointment details, audit history and administrator-only role controls are implemented and locally verified. See [Stage 4 results](docs/STAGE4_VALIDATION.md) and [development instructions](docs/DEVELOPMENT.md). The existing hosted logo returned HTTP 404 during verification; an approved bundled asset remains a release gate.
+**Current development status — December 7, 2026:** Customer and salon-management workflows have local/CI test evidence, and the official logo is bundled locally. Phase 7 dependency remediation preserves Expo 54 and React Native 0.81.5; audits report no high/critical findings, with one legacy tooling advisory still producing 55 moderate package findings. Physical Android/iPhone testing is deferred at the owner's request. Salon-controlled staging, real-data owner acceptance and signed store releases remain pending. See [Phase 7 results](docs/PHASE7_DEPENDENCY_REMEDIATION.md), [staging requirements](docs/PHASE7_STAGING_HANDOFF.md) and [development instructions](docs/DEVELOPMENT.md).
+
+Editable staff schedules/time off, qualifications, service/modifier/product/event management, image-rights review, appointment details, audit history and administrator-only role controls are documented in [Stage 4 results](docs/STAGE4_VALIDATION.md). Later operational and release work is linked below; historical reports retain their original dates and limitations.
 
 ## What's included
 
-- **Mobile (Expo/React Native):** official-site logo reference, bright-blue/lilac design, bilingual home, services, lookbook and favorites, My Viva appointments, events, products, time/artist selection and consent. Rewards and Club are removed.
+- **Mobile (Expo/React Native):** locally bundled official logo, bright-blue/lilac design, bilingual home, services, lookbook and favorites, My Viva appointments, events, products, time/artist selection and consent. Rewards and Club are removed.
 - **API (Fastify/TypeScript):** OIDC/JWKS, PostgreSQL appointment scheduling and overlap protection, modifiers, timezone pricing, manager scheduling, events, favorites, media moderation and historical finance review. Membership checkout and rewards endpoints have been removed.
 - **Admin (Next.js):** a new salon operations workspace with organization OIDC PKCE sign-in, encrypted short-lived HTTP-only cookies, same-origin proxied API calls and manager-role authorization performed on the backend. No raw manager token input on screen.
 - **Migrations:** immutable SQL migration files with SHA-256 verification, advisory migration lock, transactionality and explicit migration command. The previous init-only SQL remains archival reference, NOT the current apply path.
@@ -19,7 +21,7 @@
 
 The salon's public website (accessed 2026-11-07) lists haircuts, hair color, balayage/highlights, extensions, styling, keratin treatments, makeup, eyebrow waxing and eyelash lifts, in English/Spanish. The salon website features a bright-blue script/logo and flower motif; the v0.3 owner review applies blue/lilac accents and hair photography. Website text does NOT establish current staff names, durations, membership costs, event dates, appointment provider integration, legal policy or pricing. Those are **not invented or pre-seeded**.
 
-The official salon logo is linked from https://vivabluesalon.com/images/... (not yet downloaded into the project). Reference lookbook images from the same source exist in `src/gallery.ts` as **DEMO ONLY**, gated by `EXPO_PUBLIC_DEMO_GALLERY=true`. Database lookbook entries are seeded UNPUBLISHED with `rights_confirmed=false`; manager must document rights/consent before publication. Third-party images, photographer rights and model releases must be reviewed independently.
+The exact official salon logo bytes are bundled in mobile/admin; [asset provenance](docs/BRAND_ASSETS.md) records the URL, hash and remaining store-asset approvals. Reference lookbook images from the website exist in `src/gallery.ts` as **DEMO ONLY**, gated by `EXPO_PUBLIC_DEMO_GALLERY=true`. Database lookbook entries are seeded UNPUBLISHED with `rights_confirmed=false`; manager must document rights/consent before publication. Third-party images, photographer rights and model releases must be reviewed independently.
 
 ## Project layout
 
@@ -30,6 +32,8 @@ The official salon logo is linked from https://vivabluesalon.com/images/... (not
 - `db/migrations/002_v02_salon_experience.sql` additive salon experience tables
 - `db/migrations/003_v03_retire_rewards_memberships.sql` non-destructive retirement safety constraints
 - `db/migrations/004_customer_notifications.sql` additive customer appointment inbox
+- `db/migrations/005_salon_management.sql` additive salon management controls
+- `db/migrations/006_operational_hardening.sql` operational, privacy and financial safeguards
 - `scripts/migrate.ts` migration command entry point; `apps/api/src/migrations.ts` owns the immutable ledger and API dependencies
 - `scripts/prune_media.ts` abandoned private media cleanup
 - `docs/` design, privacy, finance, QA, change map and deployment gates
