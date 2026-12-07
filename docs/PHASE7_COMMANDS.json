@@ -492,6 +492,20 @@
       "elapsed_seconds": 20.71,
       "exit_code": 0,
       "log": "release-ready-exports.log"
+    },
+    {
+      "id": "admin-unit-final",
+      "cwd": "/workspace/vivablue-salon",
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/admin",
+        "test"
+      ],
+      "started_utc": "2026-12-07T16:59:54.353949+00:00",
+      "elapsed_seconds": 0.83,
+      "exit_code": 0,
+      "log": "admin-unit-final.log"
     }
   ],
   "directAuditCommands": [

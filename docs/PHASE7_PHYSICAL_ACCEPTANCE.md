@@ -8,7 +8,7 @@ Status on December 7, 2026 (America/New_York): **physical tests have not run**. 
 |---|---|---|
 | 1 | Physical Android and iPhone acceptance | **Deferred at the owner's request.** Phones are available; Cloud SSH is blocked by the administrator, local resources are limited and iPhone signing accounts are absent. Resume with approved access or a suitable local computer, then complete both sessions. |
 | 2 | Dependency triage and remediation | Continued after the owner deferred device access. See [current remediation and verification](PHASE7_DEPENDENCY_REMEDIATION.md); repeat device regressions on the resulting build when access is available. |
-| 3 | Salon-controlled staging | Queued. Establish provider/account ownership, approved HTTPS endpoints, isolated database/roles, media and email configuration using secure provider settings. No staging resources have been provisioned in Phase 7. |
+| 3 | Salon-controlled staging | Prepared in the [staging handoff](PHASE7_STAGING_HANDOFF.md); provisioning is pending salon-controlled resources. Establish provider/account ownership, approved HTTPS endpoints, isolated database/roles, media and email configuration using secure provider settings. No staging resources have been provisioned in Phase 7. |
 | 4 | Owner acceptance with real salon configuration | Queued. Owner-approved services, qualifications, schedules, prices, bilingual policies and image rights are required; development fixtures are not approvals. |
 | 5 | Store-release verification | Queued. Signed release candidates, physical accessibility/recovery evidence, provider/backup checks, privacy declarations and all six approval gates remain required. |
 

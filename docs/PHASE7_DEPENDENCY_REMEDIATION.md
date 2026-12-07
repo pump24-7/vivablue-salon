@@ -36,6 +36,7 @@ The 7.x callable/callback/default-export contract differs from modern glob; a gl
 
 - Clean mobile install and full dependency-tree validation passed.
 - Mobile TypeScript and **28** Jest tests passed, including actual query-string handling of Spanish text, callback values and malformed encoding.
+- The [full application CI on `c8701c0`](https://github.com/pump24-7/vivablue-salon/actions/runs/47872110059) passed: clean installs, all three high/critical audit gates, API typecheck/build/unit/database integration tests, admin build, mobile tests/configuration/consumer regressions, static guards, preflight and exports. The **3** admin session/origin unit tests also passed locally and are now included in CI; Node emitted a non-fatal module-type performance warning.
 - **10** dependency-consumer tests passed: full Metro asset loading of the actual salon logo, byte-based loading, malformed image/URI time bounds, real native-codegen fixture discovery, archive symlink rejection, Expo template-stream extraction/renaming/filtering/completion, invalid-stream rejection, literal matching and absolute-ignore handling in brace-containing paths.
 - Both Android/iOS native projects generated successfully after compatibility fixes; callback, permissions, backup and development TLS manifests passed inspection.
 - Expo Doctor passed **18/18** with the environment's normal outbound proxy enabled. The initial direct-fetch attempt failed two network-dependent checks; no check was disabled to obtain the pass.
@@ -43,6 +44,8 @@ The 7.x callable/callback/default-export contract differs from modern glob; a gl
 - v0.3 static guards passed **17/17**. No historical migration or production approval flag was changed.
 
 Actual local commands, exits and failed candidate checks are recorded in `PHASE7_COMMANDS.json`. The complete API/database/admin and Android/iOS native pipelines must pass on the published dependency commit before this work is considered verified at build level. No physical-device, signed-store or external-provider test is implied.
+
+The [staging and acceptance handoff](PHASE7_STAGING_HANDOFF.md) records required salon-controlled resources, exact configuration contracts, migration TLS/proxy integration tasks, owner data and six pending release gates. No hosted staging was provisioned.
 
 ## Candidate failures resolved before publication
 

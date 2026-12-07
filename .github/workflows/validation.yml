@@ -34,7 +34,7 @@ jobs:
       - run: npm ci --prefix apps/mobile
       - run: npm --prefix apps/api audit --audit-level=high && npm --prefix apps/admin audit --audit-level=high && npm --prefix apps/mobile audit --audit-level=high
       - run: npm --prefix apps/api run typecheck && npm --prefix apps/api run build && npm --prefix apps/api test && npm --prefix apps/api run test:integration
-      - run: npm --prefix apps/admin run build
+      - run: npm --prefix apps/admin test && npm --prefix apps/admin run build
       - run: npm --prefix apps/mobile run typecheck && npm --prefix apps/mobile test && npm --prefix apps/mobile run test:config && npm --prefix apps/mobile run test:dependencies
       - run: python scripts/audit_v03.py
       # Isolated local configuration is generated, never production credentials.
