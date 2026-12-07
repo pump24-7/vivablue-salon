@@ -1,0 +1,2822 @@
+{
+  "schemaVersion": 1,
+  "title": "Viva Blue Salon Phase 7 visual component review",
+  "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+  "branch": "codex/stage-1-2-development",
+  "reviewDate": "2026-12-07",
+  "nativeScreenshotCount": 0,
+  "screenshotCount": 78,
+  "counts": {
+    "mobile": 38,
+    "spanish": 12,
+    "admin": 28
+  },
+  "captureLimits": [
+    "Customer images are Expo Web / React Native Web browser renders, not Android/iOS native screenshots.",
+    "Identity forms are actual local Keycloak pages. Admin images are actual Next.js browser captures.",
+    "Synthetic local PostgreSQL records; no mocked API response bodies, real customer data, live payments or external email delivery.",
+    "Temporary runtime adapters exist outside the repository. See CAPTURE_DETAILS.md."
+  ],
+  "screenshots": [
+    {
+      "file": "admin/00-sign-in.png",
+      "screen": "Administration sign-in",
+      "source": "apps/admin/app/page.tsx",
+      "route": "/",
+      "section": "Administration sign-in",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:47:42.811128+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "No account data loaded",
+      "notes": [],
+      "sha256": "4d96792789cd0ac56a9edf69b26ffdf2151a154c367a1405d2ef6bfba7ee353f",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/app/page.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V08"
+      ]
+    },
+    {
+      "file": "admin/01-dashboard.png",
+      "screen": "Main dashboard",
+      "source": "apps/admin/app/page.tsx",
+      "route": "/",
+      "section": "Overview",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:46.376321+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "7137f56b52b6a5bc77813ac231ea4755fe56dd072aa42755f9bbb10f8c8ffb9a",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/app/page.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V01"
+      ]
+    },
+    {
+      "file": "admin/02-appointment-details.png",
+      "screen": "Appointment details and review actions",
+      "source": "apps/admin/app/page.tsx",
+      "route": "/",
+      "section": "Appointments",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:47.443412+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "24319339d83b5a6f4436af4c11040bf7917e1537ae571de40d27e1478e1db305",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/app/page.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/02-appointments.png",
+      "screen": "Appointment management",
+      "source": "apps/admin/app/page.tsx",
+      "route": "/",
+      "section": "Appointments",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:46.908483+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "65756a11efe12e504a56fe6dd445b42e83172e97003c15c566c8e45803fb4371",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/app/page.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/03-stylist-qualifications.png",
+      "screen": "Stylist profile and qualifications",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Stylists & shifts",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:48.573957+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "ef51a65704d2e098079ae13d976f4b6c83ee89442840845da9cd296c118d963f",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V05"
+      ]
+    },
+    {
+      "file": "admin/03-stylists.png",
+      "screen": "Stylist management",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Stylists & shifts",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:47.989895+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "41fc9526d5fe750d4aaf5a3008fa7dea27aca320070dc0109c7382bd3401bac7",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/04-scheduling.png",
+      "screen": "Weekly staff shifts",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Stylists & shifts",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:49.096099+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "64e9bfa768c4387e7bb40cf71dd57612a31407f02494e3ff59940d0d90fb87fd",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/04-time-off.png",
+      "screen": "Staff time off",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Stylists & shifts",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:49.616481+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "75cfa026cf311db8fea530244d5178bb0418f0131a0064a3347905f72407f922",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/05-modifier-editor.png",
+      "screen": "Service modifiers — existing synthetic record",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Style modifiers",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:51.847516+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Existing synthetic record loaded into edit form. No edits submitted."
+      ],
+      "sha256": "20132b0ce1f56c1de96fbb32c385f8e2e18357c4898f94ef9628bd68c026c6ca",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V05"
+      ]
+    },
+    {
+      "file": "admin/05-modifiers.png",
+      "screen": "Service modifiers",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Style modifiers",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:51.293292+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "e3d8f0cfc62f93d6f4ce17e710dc0ba3be1cbd73ac9a625d5d095ab1a743ab99",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/05-service-editor.png",
+      "screen": "Salon service management — existing synthetic record",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Services",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:50.737941+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Existing synthetic record loaded into edit form. No edits submitted."
+      ],
+      "sha256": "2fce51dbf2800a39880fda71b625f95fc5f9cbca781fd99bba31cc4855accf4e",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V05"
+      ]
+    },
+    {
+      "file": "admin/05-services.png",
+      "screen": "Salon service management",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Services",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:50.177289+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "2426e969b556cdf0db8f36c7b2cd3860470bd7b9b79a6ec8d6ff9731872a1dee",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/06-inventory.png",
+      "screen": "Product inventory management",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Retail inventory",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:52.412818+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "e09248ed4e1492a8a496963df3b0547b31444fdf981dbdd38360109749c7b2b2",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/06-product-editor.png",
+      "screen": "Product inventory management — existing synthetic record",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Retail inventory",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:52.965650+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Existing synthetic record loaded into edit form. No edits submitted."
+      ],
+      "sha256": "6099a7e15cb625ba1c02b975712e6b70f45b45066c96c475eb755ae8675672bc",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V05"
+      ]
+    },
+    {
+      "file": "admin/07-event-editor.png",
+      "screen": "Event management — existing synthetic record",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Events",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:54.098230+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Existing synthetic record loaded into edit form. No edits submitted."
+      ],
+      "sha256": "c800767c9e285ea1c1d6d88e4818717d51258ea546fa9d5efae65217af27b5b3",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V05"
+      ]
+    },
+    {
+      "file": "admin/07-event-registrations.png",
+      "screen": "Synthetic event registration list",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Events",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:55.153375+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "0a58e13cd1fac5edc89bb803bf6c85303dd0593390b564758885a10799ce47ae",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/07-events.png",
+      "screen": "Event management",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Events",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:53.545486+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "6e4692ea68724151ce06b92585f03abd1494f551da762dd1079e40af65440d4c",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/08-image-approval.png",
+      "screen": "Lookbook publication consent controls",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Style lookbook",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:56.250761+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Existing private draft image URLs did not load in this browser session; publication is not approved. Logo-only synthetic fixture is clearly labeled."
+      ],
+      "sha256": "e4f6e05d160b369a6bb57ff15d4f1a37dece5ad3bb170d2dd6110a650a957e70",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06"
+      ]
+    },
+    {
+      "file": "admin/08-lookbook.png",
+      "screen": "Lookbook and image approval",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Style lookbook",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:55.728192+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "e27c57fd7637dbb600ddbb67f0fb793b3d3ff9800353bbc41b762bf40dd1d7d1",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/08-private-image-queue.png",
+      "screen": "Private image review queue",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Style lookbook",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:56.775306+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "f1244dd20a4e88c2908050bf7b91fe999a13aa879b1247f845eb80d798e3ab3b",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06"
+      ]
+    },
+    {
+      "file": "admin/09-operations.png",
+      "screen": "Operational monitoring",
+      "source": "apps/admin/src/operations-panels.tsx",
+      "route": "/",
+      "section": "Operations",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:57.349467+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "1348cf20b16990189638f2c10b8d21a1c0af8d50514ed8b972e502bd8ee33997",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/operations-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/09-privacy-requests.png",
+      "screen": "Privacy request review",
+      "source": "apps/admin/src/operations-panels.tsx",
+      "route": "/",
+      "section": "Operations",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:57.862003+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "bf75bb9c07e3e2939fa3ddd34dc3c17344fa2295cb8a96b6c761a1d50025ee84",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/operations-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/10-finance.png",
+      "screen": "Payment and receipt management",
+      "source": "apps/admin/src/operations-panels.tsx",
+      "route": "/",
+      "section": "Finance review",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:58.410496+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "244280cdb4c3f2d02a56ba4b6b707d96ac2ce78f1b51b9b21c6dacf3b9fdd287",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/operations-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/10-receipts-refunds.png",
+      "screen": "Reconciliation, synthetic receipt and refund controls",
+      "source": "apps/admin/src/operations-panels.tsx",
+      "route": "/",
+      "section": "Finance review",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:58.960877+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Local synthetic receipt record only; no money received or transferred. No refund or void action performed."
+      ],
+      "sha256": "57ffd7f767e1fa3c0e314ba1c0e78005712dde04119b522b51dccfcdc81f1d98",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/operations-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/11-policies-calendar.png",
+      "screen": "Salon policies and closures",
+      "source": "apps/admin/app/page.tsx",
+      "route": "/",
+      "section": "Policies & calendar",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:47:59.529475+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "d6145cc7f92ca1aa6485fdae3fe4394629c65855ba81451353756bb24167dec0",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/app/page.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/11-policy-approval.png",
+      "screen": "English and Spanish policy fields",
+      "source": "apps/admin/app/page.tsx",
+      "route": "/",
+      "section": "Policies & calendar",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:48:00.049858+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "eab1ed2e1187a8f117e6f838aedc9e3e8a355cbd0714e81b3ba2cddab8451414",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/app/page.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V05"
+      ]
+    },
+    {
+      "file": "admin/12-audit.png",
+      "screen": "Administrative audit log",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Audit & access",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:48:00.599402+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "84b2604ef3b1f39fdc69594e6f61aa4ff001c16b979022cbfeecb9ae888cf01e",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "admin/13-access-controls.png",
+      "screen": "Administrative access controls",
+      "source": "apps/admin/src/management-panels.tsx",
+      "route": "/",
+      "section": "Audit & access",
+      "language": "en",
+      "authentication": "synthetic admin",
+      "capturedAtUtc": "2026-12-07T20:48:01.826999+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running Next.js application",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [],
+      "sha256": "0aa48ed2d8966098e6fd937f4a06257a02ccad221480f09ce32b35e1d4f110ce",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/admin/src/management-panels.tsx",
+      "imagePixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/02-home-lower.png",
+      "screen": "Home — products and sign-in footer",
+      "source": "apps/mobile/app/index.tsx",
+      "route": "/",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:29:58.106937+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Browser rendering of unchanged React Native components; not a native device screenshot.",
+        "Temporary browser sessionStorage adapter replaces unavailable native SecureStore.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "4ec4afe3c309724a93d1954bc6800da91c558cf690924f3d8c22c157ad56d77b",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/index.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06"
+      ]
+    },
+    {
+      "file": "mobile/02-home-services.png",
+      "screen": "Home — service cards",
+      "source": "apps/mobile/app/index.tsx",
+      "route": "/",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:29:57.552604+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Browser rendering of unchanged React Native components; not a native device screenshot.",
+        "Temporary browser sessionStorage adapter replaces unavailable native SecureStore.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "ff2fa2543db0c7a058155a767c19832e5dd200299c000d319610d1911bdb193d",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/index.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06"
+      ]
+    },
+    {
+      "file": "mobile/02-home-with-fixture.png",
+      "screen": "Home with published synthetic lookbook entry",
+      "source": "apps/mobile/app/index.tsx",
+      "route": "/",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:53.669811+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Uses bundled logo as an explicitly labeled fixture; not approved hairstyle photography.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "4f59c462bfa34adbdc74a9f31d1115996a2f747f42b00177d7d3bf8176028dcf",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/index.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V03",
+        "V04",
+        "V07"
+      ]
+    },
+    {
+      "file": "mobile/02-home.png",
+      "screen": "Home — current empty gallery",
+      "source": "apps/mobile/app/index.tsx",
+      "route": "/",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:29:57.024266+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Browser rendering of unchanged React Native components; not a native device screenshot.",
+        "Temporary browser sessionStorage adapter replaces unavailable native SecureStore.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "aff892e83b4c7281d12ccd790491f766fefb384ae02609889c5ed181b6543cb8",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/index.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V03",
+        "V04",
+        "V07"
+      ]
+    },
+    {
+      "file": "mobile/03-identity-sign-in.png",
+      "screen": "Identity sign-in opened from the mobile components",
+      "source": "scripts/dev/setup.mjs",
+      "route": "/realms/vivablue-dev/protocol/openid-connect/auth",
+      "section": "identity-provider sign-in",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:54:52.621204+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running local Keycloak identity provider",
+      "nativeDeviceOrEmulator": false,
+      "data": "Actual local Keycloak realm",
+      "notes": [
+        "Opened by the real SessionProvider login action in the temporary Expo Web runtime.",
+        "Dedicated local PKCE public client and temporary browser completion helper; native authentication session is not verified.",
+        "Empty form; credentials are not shown."
+      ],
+      "sha256": "acdf65bfaa6863bc2d4ba0393f88639f1abb4815f8b196472239e093e4e2df5c",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/scripts/dev/setup.mjs",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V08"
+      ]
+    },
+    {
+      "file": "mobile/03-sign-in.png",
+      "screen": "Customer sign-in entry",
+      "source": "apps/mobile/app/my-viva.tsx",
+      "route": "/my-viva",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:29:59.660084+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Browser rendering of unchanged React Native components; not a native device screenshot.",
+        "Temporary browser sessionStorage adapter replaces unavailable native SecureStore.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "da5e6fe02bc81a6e3d8c9df706d94c30c91ee1bc16cdb39ad1afa59c801ad783",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/my-viva.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/04-registration-lower.png",
+      "screen": "Account registration — lower fields",
+      "source": "scripts/dev/setup.mjs",
+      "route": "/realms/vivablue-dev/login-actions/registration",
+      "section": "identity-provider registration",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:30:06.705490+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running local Keycloak identity provider",
+      "nativeDeviceOrEmulator": false,
+      "data": "Actual local Keycloak development realm",
+      "notes": [
+        "Actual local Keycloak 26.8.2 page, using the existing PKCE browser test client; not a native authentication-session screenshot.",
+        "Form is empty; no credentials are shown."
+      ],
+      "sha256": "24cdf6eb0a0ff491152f134b985b8662bb92d936d1570c9d5ae3e48ba351ca22",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/scripts/dev/setup.mjs",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V08"
+      ]
+    },
+    {
+      "file": "mobile/04-registration.png",
+      "screen": "Account registration — identity provider",
+      "source": "scripts/dev/setup.mjs",
+      "route": "/realms/vivablue-dev/login-actions/registration",
+      "section": "identity-provider registration",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:30:06.149223+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of running local Keycloak identity provider",
+      "nativeDeviceOrEmulator": false,
+      "data": "Actual local Keycloak development realm",
+      "notes": [
+        "Actual local Keycloak 26.8.2 page, using the existing PKCE browser test client; not a native authentication-session screenshot.",
+        "Form is empty; no credentials are shown."
+      ],
+      "sha256": "c44cfe97bebbebb26db0472f6b80368cb33b5e34dccde94aa44d7f543c7d4792",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/scripts/dev/setup.mjs",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V08"
+      ]
+    },
+    {
+      "file": "mobile/05-services-lower.png",
+      "screen": "Salon service catalog — lower entries",
+      "source": "apps/mobile/app/services.tsx",
+      "route": "/services",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:05.885782+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "d7e9181e23cc8b51879711d12e39ffa09b1fd41ff80adcf2e00e7fefc90fa579",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/services.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/05-services.png",
+      "screen": "Salon service catalog",
+      "source": "apps/mobile/app/services.tsx",
+      "route": "/services",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:05.326427+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "05033e021743faa47b17049f8a6a00a07c189136b4345fc1b5b51718434cde15",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/services.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/06-modifiers-consultation.png",
+      "screen": "Service modifiers and consultation control",
+      "source": "apps/mobile/app/service.tsx",
+      "route": "/service",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:07.094517+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "d51a536db307292695ba8138cc7793bb9d1f76e23959f08d14325e5797f6b829",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/service.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/06-service-details.png",
+      "screen": "Individual service details and initial estimate",
+      "source": "apps/mobile/app/service.tsx",
+      "route": "/service",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:06.541488+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "a21c698df7b537e9b60f6213e97b12cefab7eb22775b355837376015b35a3213",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/service.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06"
+      ]
+    },
+    {
+      "file": "mobile/07-stylist-selection.png",
+      "screen": "Qualified stylist selection",
+      "source": "apps/mobile/app/service.tsx",
+      "route": "/service",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:07.768638+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "e10b59152e9d7bd7209c0e37d51205aecb7916e7df0fb5457d87fcb2e59c5cb7",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/service.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/08-available-times.png",
+      "screen": "Real available appointment times",
+      "source": "apps/mobile/app/service.tsx",
+      "route": "/service",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:09.003642+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "449abee980969371d230f135d1a032e285070f2843093818d922c6aead3a8513",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/service.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V09"
+      ]
+    },
+    {
+      "file": "mobile/08-calendar.png",
+      "screen": "Appointment date choices",
+      "source": "apps/mobile/app/service.tsx",
+      "route": "/service",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:08.315958+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Implemented as a horizontal 21-day strip, not a month-grid calendar.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "e10b59152e9d7bd7209c0e37d51205aecb7916e7df0fb5457d87fcb2e59c5cb7",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/service.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V09"
+      ]
+    },
+    {
+      "file": "mobile/09-booking-review.png",
+      "screen": "Server-priced booking review and policies",
+      "source": "apps/mobile/app/service.tsx",
+      "route": "/service",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:09.676909+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "200f9e0ba105c2e71e981988ab574a84f207aab42bce8584c9b6a30cfeca9fcb",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/service.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/10-booking-confirmation.png",
+      "screen": "Appointment request received — requested state",
+      "source": "apps/mobile/app/bookings.tsx",
+      "route": "/bookings",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:10.467909+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Actual request persisted by the API after the booking UI action. The native confirmation alert is unavailable on web; this captures the resulting requested status.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "db1bbc37a37d5c24f7232aab8bfea2162fb4574469ab4688734855899ed9c483",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/bookings.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/11-my-viva-lower.png",
+      "screen": "My Viva account navigation",
+      "source": "apps/mobile/app/my-viva.tsx",
+      "route": "/my-viva",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:17.914049+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "30094554e2c6a436c6dda08fdf672d9dfbfafe8b795a78327ab853d9b3e220b3",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/my-viva.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/11-my-viva.png",
+      "screen": "My Viva customer dashboard",
+      "source": "apps/mobile/app/my-viva.tsx",
+      "route": "/my-viva",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:17.383394+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "5947359523e5be6d3831df18c5556785ad678b2910a1e171ee503ca93f8d9c3c",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/my-viva.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/12-appointment-details.png",
+      "screen": "Appointment details and cancellation action",
+      "source": "apps/mobile/app/bookings.tsx",
+      "route": "/bookings",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:11.900841+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Details are inline in the appointments list; there is no separate appointment-detail route.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "b73c3ffb8d6aa303fcddd84e24d76038c444e01d2759dbc04830667f372c2f30",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/bookings.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/12-appointments.png",
+      "screen": "My appointments — salon-confirmed request",
+      "source": "apps/mobile/app/bookings.tsx",
+      "route": "/bookings",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:11.375991+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "d5cd29a0f766010770b22ad061e16f8ee5313a64e73c71442339cc4ee5114839",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/bookings.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/12-cancellation-requested.png",
+      "screen": "Cancellation-request status",
+      "source": "apps/mobile/app/bookings.tsx",
+      "route": "/bookings",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:12.883107+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Native confirmation dialog cannot run in this web renderer. This state was created through the real local API, then rendered by the unchanged screen.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "08f5aa3b244f1f824d3bac3f8fe1f3867f6453cc4493f032a7bdd9ce12860f33",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/bookings.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/12-network-restored.png",
+      "screen": "Appointments after connection is restored",
+      "source": "apps/mobile/app/bookings.tsx",
+      "route": "/bookings",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:56.498913+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Same browser session; network restored and real API refresh completed.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "0232dce6fd433b0395519debddd08fdf6867e44850c9a29432b8f6ed55f2ac62",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/bookings.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/12-offline-error.png",
+      "screen": "Appointments after a failed refresh",
+      "source": "apps/mobile/app/bookings.tsx",
+      "route": "/bookings",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:55.936458+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Browser network disabled by Playwright; this captures the actual existing error UI. Native offline behavior is unverified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "58de9545cb4d56ba00c319215cc4d3a6d3bbeb5e291a11eabc344010784e109f",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/bookings.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V11"
+      ]
+    },
+    {
+      "file": "mobile/13-lookbook-empty.png",
+      "screen": "Lookbook — current unpublished imagery",
+      "source": "apps/mobile/app/lookbook.tsx",
+      "route": "/lookbook",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:30:01.076938+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Browser rendering of unchanged React Native components; not a native device screenshot.",
+        "Temporary browser sessionStorage adapter replaces unavailable native SecureStore.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "a4987775059c10dd34da6ec293087b4ac5698fad24a3f4b44b3819ad70a079ac",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/lookbook.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06"
+      ]
+    },
+    {
+      "file": "mobile/13-lookbook.png",
+      "screen": "Lookbook with explicitly labeled brand-image fixture",
+      "source": "apps/mobile/app/lookbook.tsx",
+      "route": "/lookbook",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:14.776687+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Image is the original bundled logo used only as a synthetic visual fixture, not salon hairstyle photography.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "9530dd2edeb2c615fc11da80c0da2d105270420084ec1ecf1bbf47509bd00c31",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/lookbook.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V04",
+        "V06",
+        "V10"
+      ]
+    },
+    {
+      "file": "mobile/14-favorites.png",
+      "screen": "Saved looks — persisted favorite",
+      "source": "apps/mobile/app/favorites.tsx",
+      "route": "/favorites",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:15.466983+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Logo fixture only; favorite saved through the actual UI/API.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "36e7e3581907f6c1bb5903b38076deec69b814bdb681d71242baed1a05645f14",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/favorites.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06",
+        "V10"
+      ]
+    },
+    {
+      "file": "mobile/15-profile.png",
+      "screen": "Customer profile",
+      "source": "apps/mobile/app/profile.tsx",
+      "route": "/profile",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:19.759297+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Synthetic development records only.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "a2a6d0cc6c820782e2d9bc7c8f34dc75e48bf76e722f43d690fe6c7652debea9",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/profile.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/16-event-registered.png",
+      "screen": "Free-event registration state",
+      "source": "apps/mobile/app/events.tsx",
+      "route": "/events",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:22.229406+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Registration is for the clearly labeled synthetic event.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "2365317dbd0f1fcee40b9895786e0006bc7e646da704f1474e1ee517bfdc0153",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/events.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/16-events-empty.png",
+      "screen": "Events — empty baseline",
+      "source": "apps/mobile/app/events.tsx",
+      "route": "/events",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:30:03.849477+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Browser rendering of unchanged React Native components; not a native device screenshot.",
+        "Temporary browser sessionStorage adapter replaces unavailable native SecureStore.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "e20452bdf8a2446875a80f43e011d0b2406330f56ee30b18f5343e170217250c",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/events.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/16-events.png",
+      "screen": "Salon events",
+      "source": "apps/mobile/app/events.tsx",
+      "route": "/events",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:21.561841+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Synthetic development records only.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "4c10ce6317c272ceddcb692b861b895c9bd62d1fc9f1124d3536862e168dc77b",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/events.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/17-products-empty.png",
+      "screen": "Retail products — empty baseline",
+      "source": "apps/mobile/app/shop.tsx",
+      "route": "/shop",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "anonymous",
+      "capturedAtUtc": "2026-12-07T20:30:02.446965+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Browser rendering of unchanged React Native components; not a native device screenshot.",
+        "Temporary browser sessionStorage adapter replaces unavailable native SecureStore.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "d66533944a905edb9af99e77c64480d2205ad9913b343e07924bf75568517b08",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/shop.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/17-products.png",
+      "screen": "Retail products",
+      "source": "apps/mobile/app/shop.tsx",
+      "route": "/shop",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:24.063780+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Synthetic development records only.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "0bfbc799a2562f563de37c3589f9cb5e5f3e8f9580c974e704bed6e4c2df65c7",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/shop.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V06"
+      ]
+    },
+    {
+      "file": "mobile/18-notifications.png",
+      "screen": "Appointment updates",
+      "source": "apps/mobile/app/notifications.tsx",
+      "route": "/notifications",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:25.994967+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Synthetic development records only.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "44d31e614ef3e66d0d1c24adf79c9e52fda3e924fbad0e4f76b88629769aedd6",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/notifications.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/19-account-settings.png",
+      "screen": "Photo consent and account-deletion controls",
+      "source": "apps/mobile/app/privacy.tsx",
+      "route": "/privacy",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:30.488583+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "f9ab7033967b19f2f3f66925413e2c85dfb581ecd25a71724accc27493b5f23d",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/privacy.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/19-deletion-request.png",
+      "screen": "Account-deletion review request state",
+      "source": "apps/mobile/app/privacy.tsx",
+      "route": "/privacy",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:32.517221+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Created through the real local API because the native confirmation dialog is unavailable on web. No account was deleted.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "2370b1f69691553326558e0630a084638cf1fede1ba8e9d1d4b4305ce2afee70",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/privacy.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/19-privacy.png",
+      "screen": "Privacy and email preferences",
+      "source": "apps/mobile/app/privacy.tsx",
+      "route": "/privacy",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:29.931284+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "88a6956af16464acb246672ee686be7e611e635cfdb70e16d68c1b614061b14f",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/privacy.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "mobile/20-receipts.png",
+      "screen": "Synthetic salon receipt",
+      "source": "apps/mobile/app/receipts.tsx",
+      "route": "/receipts",
+      "section": "Customer components",
+      "language": "en",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:27.881482+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Synthetic receipt ledger fixture only; no payment was processed or money moved.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "2eb689671c9532dd3ff1d840a1832a690cf3d61c1d4cc7aa8cf01ecddd576a7a",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/receipts.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/01-home-es.png",
+      "screen": "Home in Spanish",
+      "source": "apps/mobile/app/index.tsx",
+      "route": "/",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:38.185399+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Includes the explicitly labeled logo-only gallery fixture.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "ba3277409cf71156725b56cb03ef732bcfaab377b4add043833c690015ec12e2",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/index.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V03",
+        "V04",
+        "V07"
+      ]
+    },
+    {
+      "file": "spanish/02-services-es.png",
+      "screen": "Service catalog in Spanish",
+      "source": "apps/mobile/app/services.tsx",
+      "route": "/services",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:40.074548+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "2966ec0232f9cca1f117866c513ddb1f20f01d6779b06cb84acb1b11838c0315",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/services.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/03-booking-es.png",
+      "screen": "Spanish booking review",
+      "source": "apps/mobile/app/service.tsx",
+      "route": "/service",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:41.088448+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "ddd98e086a258b1cb06c927efa4163c1698869e08a57cd5b37d30cee76e7041e",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/service.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/04-profile-language-es.png",
+      "screen": "Spanish profile and language switch",
+      "source": "apps/mobile/app/profile.tsx",
+      "route": "/profile",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:36.192170+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "75fd4cc7da8e9864d0d19ee657628e1bc0813fa0fa926bbc46ee427d678fb05d",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/profile.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/05-privacy-es.png",
+      "screen": "Privacy settings in Spanish",
+      "source": "apps/mobile/app/privacy.tsx",
+      "route": "/privacy",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:42.953192+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "73d3b5a91fcf6c7ce676eb4321f33973be72fc17ec80ae93d3c51e8751ef59a7",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/privacy.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/06-events-es.png",
+      "screen": "Registered event in Spanish",
+      "source": "apps/mobile/app/events.tsx",
+      "route": "/events",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:44.848722+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "daffeaa583511fa75aa9782250f2fa22e4bc78361ea5bf442449cdb69695ec60",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/events.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/07-my-viva-es.png",
+      "screen": "My Viva in Spanish",
+      "source": "apps/mobile/app/my-viva.tsx",
+      "route": "/my-viva",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider + local PKCE",
+      "capturedAtUtc": "2026-12-07T20:45:46.751188+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native screen rendered through temporary Expo Web; not a native phone/emulator capture.",
+        "Real local API/PostgreSQL records and Keycloak PKCE sign-in; no mocked API responses.",
+        "Temporary sessionStorage adapter and browser auth-completion helper; native SecureStore, alerts and OS behavior are not verified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "ec612c7f429c5530d874a6b10a34a9a7a76c2bbb0b5d0c6c8ee9d0b4321d00c0",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/my-viva.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/08-products-es.png",
+      "screen": "Product browsing in Spanish",
+      "source": "apps/mobile/app/shop.tsx",
+      "route": "/shop",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:40.645121+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "43abaa18d9ded6baa0d098eba7f56f0b6f21703beed98bb03880b3999e1b3c12",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/shop.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V02",
+        "V06"
+      ]
+    },
+    {
+      "file": "spanish/09-appointments-es.png",
+      "screen": "Appointment details in Spanish",
+      "source": "apps/mobile/app/bookings.tsx",
+      "route": "/bookings",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:42.833942+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "eff502aa57693a13c8401b5fd1ec2a12d42c65c3bb492bba5d45da25ca0d2ee6",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/bookings.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/10-notifications-es.png",
+      "screen": "In-app updates in Spanish",
+      "source": "apps/mobile/app/notifications.tsx",
+      "route": "/notifications",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:45.056847+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "430df0ce7bf8292a32837ebdf4dd648f997d5439c5c3af3d578f755a18a71574",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/notifications.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/11-receipts-es.png",
+      "screen": "Synthetic receipt in Spanish",
+      "source": "apps/mobile/app/receipts.tsx",
+      "route": "/receipts",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:47.268857+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "7459e7380a074e1d86929b823fdd2303ef308c27e8973b12705f7444ac4cbca9",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/receipts.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": []
+    },
+    {
+      "file": "spanish/12-lookbook-es.png",
+      "screen": "Lookbook in Spanish",
+      "source": "apps/mobile/app/lookbook.tsx",
+      "route": "/lookbook",
+      "section": "Spanish customer components",
+      "language": "es",
+      "authentication": "synthetic customer via actual SessionProvider PKCE",
+      "capturedAtUtc": "2026-12-07T20:46:49.523743+00:00",
+      "sourceCommit": "41c0b1058e11611bf972c90a092b9b3d974013d4",
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Chromium 156.0.8078.79",
+      "method": "Playwright screenshot of unchanged React Native components rendered by temporary Expo Web / React Native Web",
+      "nativeDeviceOrEmulator": false,
+      "data": "real synthetic PostgreSQL data",
+      "notes": [
+        "Actual unchanged React Native components rendered by temporary Expo Web; not a native capture.",
+        "Local API response bodies are unchanged; temporary loopback CORS proxy enables browser PATCH/DELETE methods.",
+        "Browser sessionStorage adapter is temporary; native SecureStore and OS dialogs are unverified.",
+        "Temporary Expo Web copy only; repository mobile app remains configured for iOS and Android.",
+        "Browser networking used a loopback API/CORS adapter for interactive PATCH/DELETE requests; API response bodies were not mocked."
+      ],
+      "sha256": "161222ffacb35ca3daaf06627c8704a7781baf37aceb9085ed29c092b52c5466",
+      "sourceUrl": "https://github.com/pump24-7/vivablue-salon/blob/41c0b1058e11611bf972c90a092b9b3d974013d4/apps/mobile/app/lookbook.tsx",
+      "imagePixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "deviceOrEmulator": "Headless Chromium browser; no physical device or native emulator",
+      "browserLocale": "en-US",
+      "browserTimezone": "America/New_York",
+      "visualIssueIds": [
+        "V04",
+        "V06",
+        "V10"
+      ]
+    }
+  ]
+}
