@@ -1,12 +1,12 @@
 # Phase 7 — physical-device acceptance and integration
 
-Status on December 7, 2026 (America/New_York): **physical tests have not run**. The owner has an Android phone, an iPhone and an HP Chromebook with its Linux development environment. The owner confirmed that neither an Expo account nor a paid Apple Developer membership is set up. The Chromebook reports x86_64, 2.7 GiB RAM (about 850 MiB available), no swap and 8.1 GiB free disk; the supplied checks found no Git, Node, npm, Java, Docker or ADB on PATH. Device models/OS versions and USB access remain to be established. This document prepares the first requested step; it does not approve a release.
+Status on December 7, 2026 (America/New_York): **physical tests have not run**. The owner has an Android phone, an iPhone and an HP Chromebook with its Linux development environment. The owner confirmed that neither an Expo account nor a paid Apple Developer membership is set up. The Chromebook reports x86_64, 2.7 GiB RAM (about 850 MiB available), no swap and 8.1 GiB free disk; the supplied checks found no Git, Node, npm, Java, Docker or ADB on PATH. The owner reports that Cloud SSH is **disabled by the administrator**. Device models/OS versions and USB access remain to be established. This document prepares the first requested step; it does not approve a release.
 
 ## Ordered work and evidence
 
 | Order | Work | Current evidence / next requirement |
 |---|---|---|
-| 1 | Physical Android and iPhone acceptance | Phones available with the owner; no device connection to this Cloud workspace. Complete the session below on each phone and record observed results. |
+| 1 | Physical Android and iPhone acceptance | Phones available with the owner; Cloud SSH blocked by administrator, local resources limited and iPhone signing accounts absent. Obtain administrator-approved access or a sufficiently resourced local computer, then complete both sessions. |
 | 2 | Dependency triage and remediation | Queued after the initial device sessions. December 5 findings remain historical evidence, not a fresh scan. Preserve Expo compatibility, rerun complete application/native pipelines and repeat device regressions after changes. |
 | 3 | Salon-controlled staging | Queued. Establish provider/account ownership, approved HTTPS endpoints, isolated database/roles, media and email configuration using secure provider settings. No staging resources have been provisioned in Phase 7. |
 | 4 | Owner acceptance with real salon configuration | Queued. Owner-approved services, qualifications, schedules, prices, bilingual policies and image rights are required; development fixtures are not approvals. |
@@ -22,13 +22,15 @@ Record failures and blocked cases explicitly in the initial device sessions; res
 - This Cloud host is Linux, without Xcode or an exposed USB device bus. ADB is present outside PATH but cannot start because its default `/home/agent/.android` directory is read-only; setting `ANDROID_USER_HOME` did not resolve that installed ADB behavior. No physical device was enumerated or controlled. This host limitation does not establish whether the owner's Chromebook can forward USB.
 - A December 7 Cloud CLI artifact-download attempt exited 1 and produced no APK. Use the authenticated Actions download page; no binary installation or local binary inspection is claimed from that attempt.
 
-## Recommended Chromebook path: Cloud services plus USB
+## Prepared Chromebook path: Cloud services plus USB — blocked by administrator
 
 The reported Chromebook resources are tight for the complete application stack and unsuitable for an Android SDK/NDK build. Keep API, identity, database, admin and Metro on the existing Cloud computer; use the Chromebook for a private connection and Android USB access. This uses the isolated development environment, not a newly deployed staging service.
 
 On December 7 the Cloud PostgreSQL container was restarted with its existing data. The six-migration command completed successfully. Keycloak 26.8.2 was downloaded and verified against the recorded official SHA-256. The API, admin, Keycloak and Metro wrappers were started. `node scripts/dev/check.mjs` passed: verified TLS/PKCE discovery, bilingual synthetic catalog/database, protected admin API and running Metro. This verifies the Cloud side only. Processes may stop when Cloud sleeps or is replaced; recheck before a device session.
 
-The current environment has **no configured SSH portal**. The owner must enable SSH access in the running environment and apply it to this chat; the available environment-change tool cannot add that portal. Once enabled, verify the environment ID, SSH user and host-key fingerprint before providing or running a connection command. Do not substitute a public tunnel or a Cloud web-preview URL for native API/OIDC/Metro connectivity.
+The current environment has **no configured SSH portal**, and the owner reports the setting is disabled by the administrator. An authorized workspace administrator must permit SSH before this path can proceed; neither an ordinary settings change nor the available environment-change tool can resolve that reported policy restriction. Do not work around it with another tunnel or by exposing the development services. Once authorized and enabled, verify the environment ID, SSH user and host-key fingerprint before providing or running a connection command. A Cloud web-preview URL is not a substitute for native API/OIDC/Metro connectivity.
+
+Until that is resolved, the alternatives are a sufficiently resourced local computer, or an explicit revision of the requested order to prepare approved hosted development/staging services first. No such order revision or hosting deployment has been authorized by the current device-availability answers. Do not treat an installed APK launcher as a functional physical-device acceptance pass.
 
 The following are instructions for the Chromebook, not commands already executed there. Install the small connection/USB tools in Linux:
 
@@ -160,6 +162,7 @@ Do not mark the entire privacy or isolation case passed when a subcase was block
 | `npm --prefix apps/api run migrate` | Exit 0 against verified loopback `vivablue_dev` on port 55434 | No destructive migration or historical-data removal |
 | `node scripts/dev/run.mjs auth`, `api`, `admin`, `mobile` | Four existing services started; auth uses the verified local Keycloak installation | Local listeners only, no external provider or deployment |
 | `node scripts/dev/check.mjs` | All four service checks passed | Does not test a phone, SSH forwarding or a native callback |
+| `python scripts/dev/verify-browser.py` | Exit 0; 13 browser/API checks passed with real local Keycloak/PostgreSQL | Verified admin SSO, PKCE rejection, refresh, registration, profile/language, quote, booking, confirmation/cancellation, inbox ownership and revocation; not native/physical execution |
 | Official Codex 0.174.0 archive digest, `--version`, `tcp-tunnel --help` | Digest matched; native executable and tunnel command available | No account login or tunnel established in this session |
 
-The [documentation-commit application pipeline](https://github.com/pump24-7/vivablue-salon/actions/runs/47864846569) also passed on December 7. Application sources, application dependencies, native settings and approval flags are unchanged by this handoff. Existing local development services/data were resumed; no real salon records were loaded. Native builds remain the dated Stage 6 evidence; no new physical-device pass is claimed.
+The [documentation-commit application pipeline](https://github.com/pump24-7/vivablue-salon/actions/runs/47864846569) also passed on December 7. Application sources, application dependencies, native settings and approval flags are unchanged by this handoff. Existing local development services/data were resumed; the browser suite created synthetic registrations and cancelled test appointments, preserving audit history. No real salon records were loaded. Native builds remain the dated Stage 6 evidence; no new physical-device pass is claimed.
