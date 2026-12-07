@@ -1,0 +1,119 @@
+# Phase 7 — physical-device acceptance and integration
+
+Status on December 7, 2026 (America/New_York): **physical tests have not run**. The owner has an Android phone, an iPhone and an HP Chromebook with its Linux development environment. The owner confirmed that neither an Expo account nor a paid Apple Developer membership is set up. Device models/OS versions, Chromebook resources and USB access remain to be established. This document prepares the first requested step; it does not approve a release.
+
+## Ordered work and evidence
+
+| Order | Work | Current evidence / next requirement |
+|---|---|---|
+| 1 | Physical Android and iPhone acceptance | Phones available with the owner; no device connection to this Cloud workspace. Complete the session below on each phone and record observed results. |
+| 2 | Dependency triage and remediation | Queued after the initial device sessions. December 5 findings remain historical evidence, not a fresh scan. Preserve Expo compatibility, rerun complete application/native pipelines and repeat device regressions after changes. |
+| 3 | Salon-controlled staging | Queued. Establish provider/account ownership, approved HTTPS endpoints, isolated database/roles, media and email configuration using secure provider settings. No staging resources have been provisioned in Phase 7. |
+| 4 | Owner acceptance with real salon configuration | Queued. Owner-approved services, qualifications, schedules, prices, bilingual policies and image rights are required; development fixtures are not approvals. |
+| 5 | Store-release verification | Queued. Signed release candidates, physical accessibility/recovery evidence, provider/backup checks, privacy declarations and all six approval gates remain required. |
+
+Record failures and blocked cases explicitly in the initial device sessions; resolve them and repeat affected tests before final acceptance. A successful compile, simulator run, component test or owner approval to begin engineering does not supply physical-device evidence.
+
+## Known build and access evidence
+
+- [Native run 47548442326](https://github.com/pump24-7/vivablue-salon/actions/runs/47548442326) produced an Android debug APK and an **unsigned simulator-only** iOS app from application commit `18e8bf6df13b85382aac88f169bf591a6df87a53`. Artifact metadata was rechecked on December 7: neither artifact was expired; both expire December 12. Metadata and archive digests are in [STAGE6_NATIVE_BUILDS.json](STAGE6_NATIVE_BUILDS.json).
+- The iOS artifact cannot be installed on an iPhone. A physical iPhone build needs Apple provisioning/signing. With a Chromebook, the available route is an EAS cloud build using salon-controlled Expo and paid Apple Developer accounts, then registered-device internal distribution. No paid plan, account enrollment or cloud build has been initiated here.
+- The Android APK is a Metro development client. It is not a standalone customer application. API, HTTPS identity provider and Metro must be reachable; phone `localhost` does not refer to this Cloud workspace.
+- This Cloud host is Linux, without Xcode or an exposed USB device bus. ADB is present outside PATH but cannot start because its default `/home/agent/.android` directory is read-only; setting `ANDROID_USER_HOME` did not resolve that installed ADB behavior. No physical device was enumerated or controlled. This host limitation does not establish whether the owner's Chromebook can forward USB.
+- A December 7 Cloud CLI artifact-download attempt exited 1 and produced no APK. Use the authenticated Actions download page; no binary installation or local binary inspection is claimed from that attempt.
+
+## Chromebook setup path
+
+1. In the Chromebook Linux terminal, collect these non-secret prerequisite checks. These commands are instructions for the owner's machine, not completed checks here:
+
+   ```bash
+   uname -m
+   cat /etc/os-release
+   free -h
+   df -h "$PWD"
+   node --version
+   npm --version
+   java -version
+   docker version
+   docker compose version
+   adb version
+   ```
+
+   Missing tools are setup requirements, not application failures. Use the repository's Node/npm requirements, Java 21 for local Keycloak and PostgreSQL 16. Confirm adequate RAM/disk before running Keycloak, PostgreSQL, Next.js and Metro together. Use the existing Android CI APK to avoid a full SDK/NDK compile on a resource-limited Chromebook.
+
+2. Follow [DEVELOPMENT.md](DEVELOPMENT.md) for the isolated database, local identity provider, API/admin and Metro. Keep generated credentials in ignored local files. Do not paste passwords, provider keys, tokens or signing material into chat, GitHub or the acceptance record.
+
+3. Enable USB debugging on the Android **phone**, connect it with a data-capable cable, and allow the Chromebook's Linux USB connection if offered. Approve the phone's USB-debugging prompt. In Linux, run `adb devices -l`. Stop if it is empty, offline or unauthorized. Do not enable Chromebook Developer Mode or reset the Chromebook merely to work around a missing device.
+
+4. With exactly the intended phone selected, install the extracted Android APK. Replace `PHONE_SERIAL` and the path locally; do not publish serial numbers:
+
+   ```bash
+   adb -s PHONE_SERIAL shell getprop ro.kernel.qemu
+   adb -s PHONE_SERIAL shell getprop ro.product.model
+   adb -s PHONE_SERIAL shell getprop ro.build.version.release
+   adb -s PHONE_SERIAL install -r /path/to/app-debug.apk
+   adb -s PHONE_SERIAL reverse tcp:4000 tcp:4000
+   adb -s PHONE_SERIAL reverse tcp:8443 tcp:8443
+   adb -s PHONE_SERIAL reverse tcp:8086 tcp:8086
+   ```
+
+   A `ro.kernel.qemu` value of `1` identifies an emulator and does not qualify for this phase. A different value alone is not proof of a physical device; the tester must identify the actual phone. Trust only the generated **development** CA certificate as explained in [MOBILE_RELEASE.md](MOBILE_RELEASE.md). Never transfer the CA private key. Open Metro at `http://localhost:8086` in the installed development client, with all local services running in Linux.
+
+5. For iPhone, the account owner needs to create a [salon-controlled Expo account](https://expo.dev/signup) and complete [Apple Developer enrollment](https://developer.apple.com/programs/enroll/), including the provider's identity/business checks, agreements and payment. Those owner actions have not been performed by this session. Keep credentials and two-factor codes in the provider's own interface. Then establish the Expo project, check build-plan limits, and register the test iPhone through the supported EAS provisioning flow; store signing material in provider credential management. The existing `development` EAS profile targets a physical iPhone, while `development-simulator` does not. Use [MOBILE_RELEASE.md](MOBILE_RELEASE.md) for build commands after account/project configuration. Android USB testing with the existing APK does not require these Apple/Expo accounts.
+
+6. Before building for iPhone, arrange reachable development API/identity endpoints and Metro. The current local setup binds to loopback and its TLS certificate covers only localhost/127.0.0.1. Chromebook port forwarding alone does not fix the issuer, TLS hostname or service bindings. A local LAN setup needs deliberate bindings, certificate names, phone trust and matching advertised OIDC issuer; an approved HTTPS development service is another option. Do not disable TLS validation, expose PostgreSQL or forward development ports to the public internet. Staging provisioning remains the later third step.
+
+Record the native artifact commit **and** the Metro JavaScript commit/configuration. Prefer the same application revision for both. The subsequent `8227a33` commit changes documentation only. A changed native dependency, plugin or permission requires a rebuilt client.
+
+## Test-session prerequisites
+
+Use synthetic records in an isolated development environment for this first pass. Each session needs two distinct customer accounts (A and B), a separate manager session, a qualified test stylist with future availability, the test service/modifier and bilingual test policies. The built-in fixture provides one customer; create the second through the configured registration flow. Never use a manager or stylist as the second customer. Do not reuse real customer accounts.
+
+Inspect the actual records before assuming seeded values are current: the seeder preserves existing records. Initial synthetic values are a 45-minute service at 2500 cents, a 15-minute/500-cent modifier and a 15-minute booking buffer. The server quote remains authoritative, including any configured adjustments. No real service or charge is provided by these fixtures.
+
+Saved-look tests need a published, rights-reviewed test look. The website reference entries are initially unpublished and the demo-gallery switch is not a substitute. Use an authorized non-personal test image and the existing manager review workflow. Photo-withdrawal testing also needs an approved upload owned by A and a linked published look; uploads are disabled in the default local setup. If that fixture/provider is unavailable, mark that subcase **blocked** and preserve the outstanding test for configured media integration. Do not fabricate upload records or claim provider deletion.
+
+## Execute on each physical phone in English and Spanish
+
+| ID | Actions | Required observation |
+|---|---|---|
+| P7-01 Login | Cold launch online; choose Sign in or create account; cancel once, then authenticate as A; return through `vivablue://auth/callback`; restart and sign out/in. | Correct native callback and account; no crash, duplicate session or personal data after sign-out. Record device/browser prompts. Provider recovery is separate if recovery email is not configured. |
+| P7-02 Language | Switch English → Español on Home, visit Services, My Viva, Appointments, Favorites and Privacy; restart; switch back. | Labels and account preference persist, appointment dates remain salon-local, no layout blocks an action. Repeat with B's different language preference. |
+| P7-03 Booking | Choose the synthetic service, modifier and qualified stylist; inspect a future slot and authoritative quote; accept consultation/policies; submit once. Attempt the same slot from B on the other phone. | One persisted `requested` appointment for A; details, modifier, duration and price match the server. B cannot double-book. Reconcile a lost response in Appointments/admin before retrying. |
+| P7-04 Confirmation | As manager, confirm A's request; bring the phone back to Appointments and Appointment updates; use Refresh if necessary. | Status becomes `confirmed` with the correct stylist/time and corresponding in-app update. This is not proof of OS push or external email. |
+| P7-05 Cancellation | First dismiss Request cancellation; then send it; inspect admin and B's availability; manager approves cancellation; refresh both phones. | Dismissal changes nothing; submission becomes `cancel_requested` and keeps the slot reserved; manager action becomes `cancelled`, retains history and releases the slot. |
+| P7-06 Saved looks | Save the authorized look, open Favorites/My Viva, restart, then remove it and revisit the gallery. | Exactly the owning customer's favorite persists; removal updates both screens/counts. Unapproved/demo images cannot satisfy the test. |
+| P7-07 Privacy | Inspect email preference/availability, cancel export confirmation, then export and dismiss the OS share sheet; submit a deletion-review request once; manager reviews it. Withdraw a prepared test-photo consent when available. | No share before confirmation; export contains only A's data; request is shown as review, not completed erasure; linked imagery is hidden after withdrawal. Record provider-dependent subcases as blocked when unavailable. Keep exports/screenshots private. |
+| P7-08 Offline recovery | After loading the app, make the API unreachable while retaining Metro; refresh, restore API and retry. Separately test connection loss during submission and background/foreground. | Recoverable error, no false success, no duplicate booking/write, correct state after reconnect. A Metro client may need Metro to cold-start: standalone cold-start offline remains a separate embedded/signed-build check in step 5. |
+| P7-09 Account isolation | Give A distinct profile/favorites/appointments; begin a slow read/export, sign out and authenticate as B; inspect Home/My Viva, appointments, favorites, notices, receipts, privacy and profile; go back/foreground/restart; then return to A. | No A data or delayed share/confirmation appears for B; B cannot mutate A's records; A's data remains intact. Provider browser SSO must actually select B—do not assume signing out clears the provider's browser session. Record any case that could not be reproduced. |
+
+For export testing, respect the existing three-per-hour limit; do not loosen rate limits to finish a session. Use API/admin state to corroborate UI behavior without copying bearer tokens into a report. Device screen recordings must exclude sign-in passwords, notification contents from other apps and unrelated personal information.
+
+## Record and hand off results
+
+Copy the following structure into a private test record for **each** platform, and update [DEVICE_ACCEPTANCE.md](DEVICE_ACCEPTANCE.md) with only a sanitized summary/evidence reference after execution:
+
+```text
+Tester alias and date/time/timezone:
+Platform / physical phone model / OS:
+Native build commit / version / signing type / artifact reference:
+JavaScript commit / development endpoint aliases:
+Synthetic customer A/B and manager aliases (no credentials):
+Case ID / language / pass | fail | blocked | not_run:
+Expected / observed result:
+Private evidence reference / defect reference / retest result:
+```
+
+Do not mark the entire privacy or isolation case passed when a subcase was blocked. Keep raw account exports, credentials and device identifiers out of the public repository. Clean up through normal cancellation, opt-out and image-withdrawal workflows; retain audit history. Both phones must have actual session results before physical acceptance can be assessed. None of the six production approval flags should change merely because this packet exists.
+
+## Checks performed for this handoff
+
+| Check on the Cloud workspace | Actual result | Limitation |
+|---|---|---|
+| `git status --short`, `git rev-parse HEAD`, remote branch/PR inspection | Started clean at `8227a33f9a19040abf3eead2ec491854a3195cb8`; PR #1 open/draft/unmerged; main unchanged | Repository state, not phone execution |
+| `/workspace/tools/android-sdk/platform-tools/adb devices -l` | Exit 1: ADB cannot create its default state directory | No phone enumeration succeeded |
+| Same command with `ANDROID_USER_HOME=/workspace/stage7/android-user` | Exit 1 with the same state-directory error | Does not diagnose the owner's Chromebook |
+| `gh run download 47548442326 --repo pump24-7/vivablue-salon --name android-development-client --dir work/phase7/android-artifact` | Exit 1; no files downloaded (actual destination was the absolute workspace path) | Artifact metadata was checked separately; no new binary inspection |
+| `git diff --check` and local documentation-link/approval-state checks | Passed; links resolve, all six flags false, all 20 matrix rows still Not run on both platforms | Documentation validation only |
+
+Application sources, dependencies, native settings, database records and approval flags are unchanged by this handoff. The earlier Stage 6 test/build results remain dated historical evidence; no new physical-device pass is claimed.
